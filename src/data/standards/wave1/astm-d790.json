@@ -1,0 +1,38 @@
+{
+  "id": "astm-d790",
+  "code": "ASTM D790",
+  "title": "Standard Test Methods for Flexural Properties of Plastics (3-Point Bending)",
+  "edition": "2017",
+  "wave": 1,
+  "category": "Mechanical & Materials Testing",
+  "subcategory": "Flexural Testing",
+  "equivalentIds": ["iso-178"],
+  "template": "beam_flexural_2d",
+  "presets": [
+    {
+      "name": "Standard 3.2mm Bar (16:1 Span-to-Depth)",
+      "values": { "L": 51.2, "b": 12.7, "d": 3.2, "F": 120, "D": 2.4 }
+    },
+    {
+      "name": "Thick 6.4mm Bar (16:1 Span-to-Depth)",
+      "values": { "L": 102.4, "b": 12.7, "d": 6.4, "F": 260, "D": 4.8 }
+    }
+  ],
+  "variables": [
+    { "symbol": "L", "label": "Support Span", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 51.2, "min": 16, "max": 300, "description": "Distance between outer support rollers (typically 16 × d)." },
+    { "symbol": "b", "label": "Beam Width", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 12.7, "min": 2, "max": 50, "description": "Width of rectangular flexural bar." },
+    { "symbol": "d", "label": "Beam Depth (Thickness)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 3.2, "min": 0.5, "max": 25, "description": "Thickness of beam in loading direction." },
+    { "symbol": "F", "label": "Central Load", "group": "load_test", "unitFamily": "force", "defaultUnit": "N", "defaultValue": 120, "min": 0, "max": 50000, "description": "Applied force at midspan loading nose." },
+    { "symbol": "D", "label": "Midspan Deflection", "group": "load_test", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 2.4, "min": 0.01, "max": 50, "description": "Deflection of the centerline at midspan." }
+  ],
+  "constraints": [
+    { "expression": "L / d >= 14 and L / d <= 60", "message": "ASTM D790 specifies a support span-to-depth ratio (L/d) typically of 16:1 (range 14:1 to 60:1)." },
+    { "expression": "b > 0 and d > 0 and D > 0", "message": "Beam width (b), thickness (d), and deflection (D) must be strictly positive." }
+  ],
+  "calculations": [
+    { "symbol": "ratio_Ld", "label": "Span-to-Depth Ratio (L/d)", "formula": "L / d", "unit": "", "precision": 1 },
+    { "symbol": "sigma_f", "label": "Flexural Stress (σf)", "formula": "(3 * F * L) / (2 * b * d^2)", "unit": "MPa", "precision": 2 },
+    { "symbol": "eps_f", "label": "Flexural Strain (εf)", "formula": "((6 * D * d) / (L^2)) * 100", "unit": "%", "precision": 3 },
+    { "symbol": "E_B", "label": "Flexural Secant Modulus (EB)", "formula": "(L^3 * F) / (4 * b * d^3 * D)", "unit": "MPa", "precision": 0 }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "iso-3744",
+  "code": "ISO 3744",
+  "title": "Acoustics — Determination of Sound Power Levels Using Sound Pressure (Hemispherical Surface)",
+  "edition": "2010",
+  "wave": 4,
+  "category": "Fluids, Acoustics & Electrical",
+  "subcategory": "Sound Power",
+  "equivalentIds": [],
+  "template": "acoustic_probe_2d",
+  "presets": [
+    {
+      "name": "Industrial Compressor (r = 2.0 m Hemisphere)",
+      "values": { "Lp": 78.5, "r": 2.0, "K1": 0.4, "K2": 1.2 }
+    },
+    {
+      "name": "Compact Pump Unit (r = 1.0 m Hemisphere)",
+      "values": { "Lp": 72.0, "r": 1.0, "K1": 0.2, "K2": 0.8 }
+    }
+  ],
+  "variables": [
+    { "symbol": "Lp", "label": "Surface-Averaged SPL (Lp)", "group": "load_test", "unitFamily": "dimensionless", "defaultUnit": "dB", "defaultValue": 78.5, "min": 20, "max": 140, "description": "Energy-averaged sound pressure level measured across microphone positions." },
+    { "symbol": "r", "label": "Hemisphere Radius (r)", "group": "geometry", "unitFamily": "length", "defaultUnit": "m", "defaultValue": 2.0, "min": 0.5, "max": 20, "description": "Radius of hemispherical measurement surface over reflecting plane." },
+    { "symbol": "K1", "label": "Background Noise Correction (K1)", "group": "load_test", "unitFamily": "dimensionless", "defaultUnit": "dB", "defaultValue": 0.4, "min": 0, "max": 3, "description": "ISO 3744 background noise correction factor (≤ 1.3 dB for Grade 2)." },
+    { "symbol": "K2", "label": "Environmental Correction (K2)", "group": "load_test", "unitFamily": "dimensionless", "defaultUnit": "dB", "defaultValue": 1.2, "min": 0, "max": 4, "description": "Acoustic room reflection environmental correction factor (≤ 2 dB for Grade 2)." }
+  ],
+  "constraints": [
+    { "expression": "r > 0", "message": "Hemisphere measurement radius (r) must be strictly positive." },
+    { "expression": "K2 <= 2.0", "message": "ISO 3744 Engineering Grade 2 requires environmental correction K2 ≤ 2.0 dB." }
+  ],
+  "calculations": [
+    { "symbol": "S_hemi", "label": "Hemispherical Surface Area (2πr²)", "formula": "2 * pi * r^2", "unit": "m²", "precision": 2 },
+    { "symbol": "Lp_corr", "label": "Corrected Surface SPL (Lp − K1 − K2)", "formula": "Lp - K1 - K2", "unit": "dB", "precision": 2 },
+    { "symbol": "Lw", "label": "Sound Power Level (LW)", "formula": "Lp_corr + 10 * log10(S_hemi)", "unit": "dB", "precision": 2 },
+    { "symbol": "W_ac", "label": "Radiated Acoustic Power (W)", "formula": "1e-12 * 10^(Lw / 10)", "unit": "W", "precision": 5 }
+  ]
+}

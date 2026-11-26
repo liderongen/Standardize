@@ -1,0 +1,33 @@
+{
+  "id": "astm-d2240",
+  "code": "ASTM D2240",
+  "title": "Standard Test Method for Rubber Property — Durometer Hardness (Shore A / D)",
+  "edition": "2021",
+  "wave": 1,
+  "category": "Mechanical & Materials Testing",
+  "subcategory": "Hardness Testing",
+  "equivalentIds": [],
+  "template": "hardness_indenter_2d",
+  "presets": [
+    {
+      "name": "Shore A Elastomer (70 Shore A)",
+      "values": { "dd": 0.75, "F": 5.8 }
+    },
+    {
+      "name": "Shore D Rigid Polymer (80 Shore D)",
+      "values": { "dd": 0.5, "F": 35.6 }
+    }
+  ],
+  "variables": [
+    { "symbol": "dd", "label": "Indenter Penetration Depth", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 0.75, "min": 0, "max": 2.5, "description": "Indentation depth of the durometer indenter pin below the presser foot (0 to 2.50 mm full travel)." },
+    { "symbol": "F", "label": "Calibrated Spring Force", "group": "load_test", "unitFamily": "force", "defaultUnit": "N", "defaultValue": 5.8, "min": 0.5, "max": 50, "description": "Durometer spring force at the measured penetration depth." }
+  ],
+  "constraints": [
+    { "expression": "dd >= 0 and dd <= 2.5", "message": "ASTM D2240 durometer full-scale indenter travel is strictly 0.00 mm to 2.50 mm." }
+  ],
+  "calculations": [
+    { "symbol": "H_shore", "label": "Durometer Hardness Reading (Shore)", "formula": "100 - (dd / 0.025)", "unit": "Shore", "precision": 1 },
+    { "symbol": "F_A_nom", "label": "Nominal Shore A Spring Force (0.55 + 0.075·H)", "formula": "0.55 + 0.075 * H_shore", "unit": "N", "precision": 2 },
+    { "symbol": "F_D_nom", "label": "Nominal Shore D Spring Force (0.4445·H)", "formula": "0.4445 * H_shore", "unit": "N", "precision": 2 }
+  ]
+}

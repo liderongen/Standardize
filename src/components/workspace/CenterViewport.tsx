@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -20,6 +20,7 @@ import {
   getDisplayUnit,
   toDisplayValue,
 } from "@/lib/mathEngine";
+import { DiagramRenderer } from "@/components/diagrams/DiagramRenderer";
 
 interface CenterViewportProps {
   standard: StandardConfig;
@@ -62,7 +63,7 @@ export function CenterViewport({
     ? standard.variables.find((v) => v.symbol === popover.symbol)
     : undefined;
 
-  // Keep popover draft synced when unit system changes or popover opens
+  // Keep popover draft synced when unit system changes
   useEffect(() => {
     if (!activeVariable) return;
     const currentCanonical =
@@ -75,7 +76,7 @@ export function CenterViewport({
         activeVariable.unitFamily
       )
     );
-  }, [activeVariable, unitSystem]); // intentionally not depending on `values` to avoid overwriting mid-keystroke
+  }, [activeVariable, unitSystem]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Auto-focus inline numeric editor when opened
   useEffect(() => {
@@ -114,42 +115,45 @@ export function CenterViewport({
     };
   }, [popover, onHighlightSymbol]);
 
-  const handleOpenBadgePopover = (
-    variable: StandardVariable,
-    event: React.MouseEvent<SVGGElement>
-  ) => {
-    event.stopPropagation();
-    const containerRect = viewportRef.current?.getBoundingClientRect();
-    const badgeRect = event.currentTarget.getBoundingClientRect();
+  const handleSelectVariable = useCallback(
+    (symbol: string, event: React.MouseEvent<SVGGElement>) => {
+      event.stopPropagation();
+      const variable = standard.variables.find((v) => v.symbol === symbol);
+      if (!variable) return;
 
-    let nextX = 240;
-    let nextY = 140;
+      const containerRect = viewportRef.current?.getBoundingClientRect();
+      const badgeRect = event.currentTarget.getBoundingClientRect();
 
-    if (containerRect) {
-      const rawX = badgeRect.left - containerRect.left + badgeRect.width / 2;
-      const rawY = badgeRect.bottom - containerRect.top + 10;
-      const maxX = Math.max(160, containerRect.width - 160);
-      const maxY = Math.max(120, containerRect.height - 210);
-      nextX = Math.min(Math.max(160, rawX), maxX);
-      nextY = Math.min(Math.max(60, rawY), maxY);
-    }
+      let nextX = 280;
+      let nextY = 160;
 
-    const currentCanonical = values[variable.symbol] ?? variable.defaultValue;
-    setDraftValue(
-      formatInputNumber(
-        currentCanonical,
-        variable.defaultUnit,
-        unitSystem,
-        variable.unitFamily
-      )
-    );
-    setPopover({
-      symbol: variable.symbol,
-      x: nextX,
-      y: nextY,
-    });
-    onHighlightSymbol(variable.symbol);
-  };
+      if (containerRect) {
+        const rawX = badgeRect.left - containerRect.left + badgeRect.width / 2;
+        const rawY = badgeRect.bottom - containerRect.top + 10;
+        const maxX = Math.max(160, containerRect.width - 160);
+        const maxY = Math.max(120, containerRect.height - 210);
+        nextX = Math.min(Math.max(160, rawX), maxX);
+        nextY = Math.min(Math.max(60, rawY), maxY);
+      }
+
+      const currentCanonical = values[variable.symbol] ?? variable.defaultValue;
+      setDraftValue(
+        formatInputNumber(
+          currentCanonical,
+          variable.defaultUnit,
+          unitSystem,
+          variable.unitFamily
+        )
+      );
+      setPopover({
+        symbol: variable.symbol,
+        x: nextX,
+        y: nextY,
+      });
+      onHighlightSymbol(variable.symbol);
+    },
+    [standard.variables, values, unitSystem, onHighlightSymbol]
+  );
 
   const handleDraftChange = (rawText: string) => {
     setDraftValue(rawText);
@@ -179,55 +183,6 @@ export function CenterViewport({
     );
   };
 
-  const geometryVars = standard.variables.filter((v) => v.group === "geometry");
-  const loadVars = standard.variables.filter((v) => v.group === "load_test");
-
-  // Compute proportional schematic geometry for the Stage 1 interactive blueprint preview
-  const rawOverallL = values.l3 ?? values.L ?? 170;
-  const rawParallelL = values.l1 ?? rawOverallL * 0.48;
-  const rawGaugeL = values.L0 ?? rawParallelL * 0.62;
-  const rawGripW = values.b2 ?? 20;
-  const rawNarrowW = values.b1 ?? 10;
-
-  const clampedParallelRatio = Math.min(
-    0.72,
-    Math.max(0.22, rawParallelL / Math.max(1, rawOverallL))
-  );
-  const clampedGaugeRatio = Math.min(
-    clampedParallelRatio - 0.05,
-    Math.max(0.12, rawGaugeL / Math.max(1, rawOverallL))
-  );
-  const clampedNarrowRatio = Math.min(
-    0.95,
-    Math.max(0.25, rawNarrowW / Math.max(1, rawGripW))
-  );
-
-  const totalDrawWidth = 480;
-  const centerX = 410;
-  const centerY = 235;
-  const halfTotal = totalDrawWidth / 2;
-  const halfParallel = (totalDrawWidth * clampedParallelRatio) / 2;
-  const halfGauge = (totalDrawWidth * clampedGaugeRatio) / 2;
-  const halfOuterH = 54;
-  const halfInnerH = Math.round(halfOuterH * clampedNarrowRatio);
-  const shoulderSpan = Math.min(46, Math.max(18, (halfTotal - halfParallel) * 0.45));
-
-  const specimenPath = [
-    `M ${centerX - halfTotal} ${centerY - halfOuterH}`,
-    `L ${centerX - halfParallel - shoulderSpan} ${centerY - halfOuterH}`,
-    `Q ${centerX - halfParallel - shoulderSpan * 0.35} ${centerY - halfInnerH}, ${centerX - halfParallel} ${centerY - halfInnerH}`,
-    `L ${centerX + halfParallel} ${centerY - halfInnerH}`,
-    `Q ${centerX + halfParallel + shoulderSpan * 0.35} ${centerY - halfInnerH}, ${centerX + halfParallel + shoulderSpan} ${centerY - halfOuterH}`,
-    `L ${centerX + halfTotal} ${centerY - halfOuterH}`,
-    `L ${centerX + halfTotal} ${centerY + halfOuterH}`,
-    `L ${centerX + halfParallel + shoulderSpan} ${centerY + halfOuterH}`,
-    `Q ${centerX + halfParallel + shoulderSpan * 0.35} ${centerY + halfInnerH}, ${centerX + halfParallel} ${centerY + halfInnerH}`,
-    `L ${centerX - halfParallel} ${centerY + halfInnerH}`,
-    `Q ${centerX - halfParallel - shoulderSpan * 0.35} ${centerY + halfInnerH}, ${centerX - halfParallel - shoulderSpan} ${centerY + halfOuterH}`,
-    `L ${centerX - halfTotal} ${centerY + halfOuterH}`,
-    "Z",
-  ].join(" ");
-
   return (
     <section
       ref={viewportRef}
@@ -237,9 +192,9 @@ export function CenterViewport({
       <div className="flex items-center justify-between gap-3 border-b border-slate-800/80 bg-slate-900/40 px-4 py-2">
         <div className="flex items-center gap-2 text-xs text-slate-400">
           <Cpu className="h-3.5 w-3.5 text-sky-400" />
-          <span>Parametric Schematic Viewport</span>
+          <span>Parametric Technical Schematic</span>
           <span className="rounded border border-slate-800 bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
-            template: {standard.template}
+            {standard.template}
           </span>
         </div>
 
@@ -252,7 +207,8 @@ export function CenterViewport({
           ) : (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
               <AlertTriangle className="h-3 w-3" />
-              {warnings.length} Constraint {warnings.length === 1 ? "Warning" : "Warnings"}
+              {warnings.length} Constraint{" "}
+              {warnings.length === 1 ? "Warning" : "Warnings"}
             </span>
           )}
         </div>
@@ -280,310 +236,18 @@ export function CenterViewport({
         </div>
       )}
 
-      {/* Interactive Placeholder SVG Canvas */}
+      {/* Active Parametric SVG Diagram Canvas */}
       <div className="relative flex flex-1 items-center justify-center overflow-auto p-5">
         <div className="relative w-full max-w-4xl rounded-xl border border-slate-800/90 bg-slate-900/50 p-3 shadow-2xl">
-          <svg
-            viewBox="0 0 820 460"
-            className="h-auto w-full select-none rounded-lg bg-slate-950"
-            role="img"
-            aria-label={`${standard.code} interactive schematic diagram`}
-          >
-            <defs>
-              <pattern
-                id="blueprint-minor-grid"
-                width="20"
-                height="20"
-                patternUnits="userSpaceOnUse"
-              >
-                <path
-                  d="M 20 0 L 0 0 0 20"
-                  fill="none"
-                  stroke="rgba(51, 65, 85, 0.28)"
-                  strokeWidth="0.75"
-                />
-              </pattern>
-              <pattern
-                id="blueprint-major-grid"
-                width="100"
-                height="100"
-                patternUnits="userSpaceOnUse"
-              >
-                <rect width="100" height="100" fill="url(#blueprint-minor-grid)" />
-                <path
-                  d="M 100 0 L 0 0 0 100"
-                  fill="none"
-                  stroke="rgba(71, 85, 105, 0.45)"
-                  strokeWidth="1"
-                />
-              </pattern>
-              <linearGradient
-                id="specimen-fill"
-                x1="0%"
-                y1="0%"
-                x2="0%"
-                y2="100%"
-              >
-                <stop offset="0%" stopColor="rgba(56, 189, 248, 0.22)" />
-                <stop offset="50%" stopColor="rgba(14, 165, 233, 0.1)" />
-                <stop offset="100%" stopColor="rgba(56, 189, 248, 0.24)" />
-              </linearGradient>
-              <marker
-                id="force-arrow"
-                viewBox="0 0 10 10"
-                refX="7"
-                refY="5"
-                markerWidth="6"
-                markerHeight="6"
-                orient="auto-start-reverse"
-              >
-                <path d="M 0 1 L 8 5 L 0 9 z" fill="#fbbf24" />
-              </marker>
-            </defs>
-
-            {/* Technical Blueprint Grid Background */}
-            <rect width="820" height="460" fill="url(#blueprint-major-grid)" />
-            <rect
-              x="12"
-              y="12"
-              width="796"
-              height="436"
-              rx="8"
-              fill="none"
-              stroke="rgba(71, 85, 105, 0.65)"
-              strokeWidth="1.2"
-            />
-
-            {/* Top Blueprint Title Block Strip */}
-            <g transform="translate(26, 30)">
-              <text
-                x="0"
-                y="0"
-                fill="#e2e8f0"
-                fontSize="13"
-                fontWeight="700"
-                fontFamily="monospace"
-              >
-                {standard.code} · {standard.template.toUpperCase()}
-              </text>
-              <text x="0" y="16" fill="#94a3b8" fontSize="11">
-                Click any dimension pill badge below to open the inline numeric editor
-              </text>
-            </g>
-
-            {/* Axial Centerline */}
-            <line
-              x1="75"
-              y1={centerY}
-              x2="745"
-              y2={centerY}
-              stroke="rgba(148, 163, 184, 0.35)"
-              strokeWidth="1"
-              strokeDasharray="8 5 2 5"
-            />
-
-            {/* Parametric Specimen / Schematic Silhouette */}
-            <path
-              d={specimenPath}
-              fill="url(#specimen-fill)"
-              stroke={warnings.length > 0 ? "#f59e0b" : "#38bdf8"}
-              strokeWidth="2"
-            />
-
-            {/* Gauge Length Reference Marks */}
-            <line
-              x1={centerX - halfGauge}
-              y1={centerY - halfInnerH - 16}
-              x2={centerX - halfGauge}
-              y2={centerY + halfInnerH + 16}
-              stroke="#34d399"
-              strokeWidth="1.4"
-              strokeDasharray="4 3"
-            />
-            <line
-              x1={centerX + halfGauge}
-              y1={centerY - halfInnerH - 16}
-              x2={centerX + halfGauge}
-              y2={centerY + halfInnerH + 16}
-              stroke="#34d399"
-              strokeWidth="1.4"
-              strokeDasharray="4 3"
-            />
-
-            {/* Axial Force Vectors */}
-            <line
-              x1={centerX - halfTotal - 10}
-              y1={centerY}
-              x2={centerX - halfTotal - 56}
-              y2={centerY}
-              stroke="#fbbf24"
-              strokeWidth="2.2"
-              markerEnd="url(#force-arrow)"
-            />
-            <line
-              x1={centerX + halfTotal + 10}
-              y1={centerY}
-              x2={centerX + halfTotal + 56}
-              y2={centerY}
-              stroke="#fbbf24"
-              strokeWidth="2.2"
-              markerEnd="url(#force-arrow)"
-            />
-
-            {/* Interactive Geometry Dimension Pill Badges (Top & Bottom Rails) */}
-            {geometryVars.map((variable, idx) => {
-              const count = geometryVars.length;
-              const spacing = Math.min(126, 680 / Math.max(1, count));
-              const startX =
-                410 - ((count - 1) * spacing) / 2;
-              const pillCenterX = startX + idx * spacing;
-              const pillCenterY = idx % 2 === 0 ? 112 : 352;
-              const isSelected =
-                popover?.symbol === variable.symbol ||
-                highlightedSymbol === variable.symbol;
-
-              const canonicalVal =
-                values[variable.symbol] ?? variable.defaultValue;
-              const displayUnit = getDisplayUnit(
-                variable.defaultUnit,
-                unitSystem,
-                variable.unitFamily
-              );
-              const formatted = formatInputNumber(
-                canonicalVal,
-                variable.defaultUnit,
-                unitSystem,
-                variable.unitFamily
-              );
-              const labelText = `${variable.symbol}: ${formatted} ${displayUnit}`;
-              const pillWidth = Math.max(96, labelText.length * 7.2 + 20);
-
-              return (
-                <g key={variable.symbol}>
-                  {/* Subtle leader line toward specimen */}
-                  <line
-                    x1={pillCenterX}
-                    y1={idx % 2 === 0 ? pillCenterY + 15 : pillCenterY - 15}
-                    x2={pillCenterX}
-                    y2={
-                      idx % 2 === 0
-                        ? centerY - halfInnerH - 6
-                        : centerY + halfInnerH + 6
-                    }
-                    stroke={
-                      isSelected
-                        ? "rgba(56, 189, 248, 0.8)"
-                        : "rgba(100, 116, 139, 0.35)"
-                    }
-                    strokeWidth="1"
-                    strokeDasharray="3 3"
-                  />
-
-                  {/* Clickable Dimension Pill Badge */}
-                  <g
-                    transform={`translate(${pillCenterX - pillWidth / 2}, ${
-                      pillCenterY - 14
-                    })`}
-                    onClick={(e) => handleOpenBadgePopover(variable, e)}
-                    onMouseEnter={() => onHighlightSymbol(variable.symbol)}
-                    onMouseLeave={() => {
-                      if (!popover) onHighlightSymbol(null);
-                    }}
-                    className="cursor-pointer"
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Edit ${variable.label} (${variable.symbol})`}
-                  >
-                    <rect
-                      width={pillWidth}
-                      height="28"
-                      rx="14"
-                      fill={isSelected ? "#0284c7" : "#0f172a"}
-                      stroke={isSelected ? "#7dd3fc" : "#38bdf8"}
-                      strokeWidth={isSelected ? "2" : "1.25"}
-                    />
-                    <text
-                      x={pillWidth / 2}
-                      y="18"
-                      textAnchor="middle"
-                      fill={isSelected ? "#ffffff" : "#e0f2fe"}
-                      fontSize="11.5"
-                      fontFamily="monospace"
-                      fontWeight="600"
-                    >
-                      {labelText}
-                    </text>
-                  </g>
-                </g>
-              );
-            })}
-
-            {/* Interactive Load / Operating Condition Pill Badges (Bottom Dock) */}
-            {loadVars.map((variable, idx) => {
-              const count = loadVars.length;
-              const spacing = 175;
-              const startX = 410 - ((count - 1) * spacing) / 2;
-              const pillCenterX = startX + idx * spacing;
-              const pillCenterY = 414;
-              const isSelected =
-                popover?.symbol === variable.symbol ||
-                highlightedSymbol === variable.symbol;
-
-              const canonicalVal =
-                values[variable.symbol] ?? variable.defaultValue;
-              const displayUnit = getDisplayUnit(
-                variable.defaultUnit,
-                unitSystem,
-                variable.unitFamily
-              );
-              const formatted = formatInputNumber(
-                canonicalVal,
-                variable.defaultUnit,
-                unitSystem,
-                variable.unitFamily
-              );
-              const labelText = `${variable.symbol}: ${formatted} ${displayUnit}`;
-              const pillWidth = Math.max(116, labelText.length * 7.2 + 22);
-
-              return (
-                <g
-                  key={variable.symbol}
-                  transform={`translate(${pillCenterX - pillWidth / 2}, ${
-                    pillCenterY - 13
-                  })`}
-                  onClick={(e) => handleOpenBadgePopover(variable, e)}
-                  onMouseEnter={() => onHighlightSymbol(variable.symbol)}
-                  onMouseLeave={() => {
-                    if (!popover) onHighlightSymbol(null);
-                  }}
-                  className="cursor-pointer"
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Edit ${variable.label} (${variable.symbol})`}
-                >
-                  <rect
-                    width={pillWidth}
-                    height="26"
-                    rx="13"
-                    fill={isSelected ? "#b45309" : "#1c1917"}
-                    stroke={isSelected ? "#fde68a" : "#f59e0b"}
-                    strokeWidth={isSelected ? "2" : "1.2"}
-                  />
-                  <text
-                    x={pillWidth / 2}
-                    y="17"
-                    textAnchor="middle"
-                    fill={isSelected ? "#ffffff" : "#fef3c7"}
-                    fontSize="11"
-                    fontFamily="monospace"
-                    fontWeight="600"
-                  >
-                    {labelText}
-                  </text>
-                </g>
-              );
-            })}
-          </svg>
+          <DiagramRenderer
+            standard={standard}
+            values={values}
+            unitSystem={unitSystem}
+            warnings={warnings}
+            highlightedSymbol={highlightedSymbol}
+            onHighlightSymbol={onHighlightSymbol}
+            onSelectVariable={handleSelectVariable}
+          />
         </div>
 
         {/* Floating Inline Numeric Editor Popover */}

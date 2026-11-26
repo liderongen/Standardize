@@ -1,0 +1,36 @@
+{
+  "id": "astm-d4065",
+  "code": "ASTM D4065",
+  "title": "Standard Practice for Plastics: Dynamic Mechanical Properties (DMA)",
+  "edition": "2020",
+  "wave": 3,
+  "category": "Polymers, Composites & Thermal",
+  "subcategory": "Dynamic Mechanical Analysis",
+  "equivalentIds": ["iso-6721"],
+  "template": "mfr_extruder_2d",
+  "presets": [
+    {
+      "name": "Glassy Polymer Region (δ = 4°)",
+      "values": { "sigma0": 12.5, "eps0": 0.005, "delta": 4 }
+    },
+    {
+      "name": "Glass Transition Region Tg (δ = 28°)",
+      "values": { "sigma0": 4.2, "eps0": 0.005, "delta": 28 }
+    }
+  ],
+  "variables": [
+    { "symbol": "sigma0", "label": "Dynamic Stress Amplitude (σ0)", "group": "load_test", "unitFamily": "stress", "defaultUnit": "MPa", "defaultValue": 12.5, "min": 0.01, "max": 500, "description": "Peak sinusoidal stress amplitude applied to the specimen." },
+    { "symbol": "eps0", "label": "Dynamic Strain Amplitude (ε0)", "group": "geometry", "unitFamily": "dimensionless", "defaultUnit": "", "defaultValue": 0.005, "min": 0.0001, "max": 0.1, "description": "Peak sinusoidal strain amplitude (dimensionless ratio)." },
+    { "symbol": "delta", "label": "Viscoelastic Phase Lag (δ)", "group": "load_test", "unitFamily": "angle", "defaultUnit": "deg", "defaultValue": 4, "min": 0.1, "max": 89, "description": "Phase angle lag between applied stress and resulting strain." }
+  ],
+  "constraints": [
+    { "expression": "delta > 0 and delta < 90", "message": "Viscoelastic phase angle (delta) must lie strictly between 0° and 90°." },
+    { "expression": "sigma0 > 0 and eps0 > 0", "message": "Stress amplitude (sigma0) and strain amplitude (eps0) must be positive." }
+  ],
+  "calculations": [
+    { "symbol": "E_star", "label": "Complex Modulus (|E*|)", "formula": "sigma0 / eps0", "unit": "MPa", "precision": 1 },
+    { "symbol": "E_prime", "label": "Storage Modulus (E')", "formula": "E_star * cos(delta * pi / 180)", "unit": "MPa", "precision": 1 },
+    { "symbol": "E_double", "label": "Loss Modulus (E'')", "formula": "E_star * sin(delta * pi / 180)", "unit": "MPa", "precision": 1 },
+    { "symbol": "tan_delta", "label": "Loss Factor (tan δ)", "formula": "tan(delta * pi / 180)", "unit": "", "precision": 4 }
+  ]
+}

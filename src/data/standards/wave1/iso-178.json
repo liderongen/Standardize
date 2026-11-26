@@ -1,0 +1,38 @@
+{
+  "id": "iso-178",
+  "code": "ISO 178",
+  "title": "Plastics — Determination of Flexural Properties (3-Point Bending)",
+  "edition": "2019",
+  "wave": 1,
+  "category": "Mechanical & Materials Testing",
+  "subcategory": "Flexural Testing",
+  "equivalentIds": ["astm-d790"],
+  "template": "beam_flexural_2d",
+  "presets": [
+    {
+      "name": "Preferred Specimen (80 × 10 × 4 mm, L = 64 mm)",
+      "values": { "L": 64, "b": 10, "d": 4, "F": 140, "D": 3.0 }
+    },
+    {
+      "name": "Thin Specimen (L = 32 mm, d = 2 mm)",
+      "values": { "L": 32, "b": 10, "d": 2, "F": 65, "D": 1.6 }
+    }
+  ],
+  "variables": [
+    { "symbol": "L", "label": "Support Span", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 64, "min": 16, "max": 300, "description": "Distance between lower supports (preferred 16 × d)." },
+    { "symbol": "b", "label": "Specimen Width", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 10, "min": 2, "max": 50, "description": "Width of rectangular specimen." },
+    { "symbol": "d", "label": "Specimen Thickness (h)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 4, "min": 0.5, "max": 20, "description": "Thickness of specimen in bending direction." },
+    { "symbol": "F", "label": "Applied Force", "group": "load_test", "unitFamily": "force", "defaultUnit": "N", "defaultValue": 140, "min": 0, "max": 50000, "description": "Applied midspan bending load." },
+    { "symbol": "D", "label": "Midspan Deflection (s)", "group": "load_test", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 3.0, "min": 0.01, "max": 50, "description": "Midspan beam deflection." }
+  ],
+  "constraints": [
+    { "expression": "L / d >= 15 and L / d <= 17", "message": "ISO 178 standard span-to-thickness ratio is L = (16 ± 1) × d." },
+    { "expression": "b > 0 and d > 0 and D > 0", "message": "Width (b), thickness (d), and deflection (D) must be positive." }
+  ],
+  "calculations": [
+    { "symbol": "ratio_Ld", "label": "Span-to-Thickness Ratio (L/d)", "formula": "L / d", "unit": "", "precision": 1 },
+    { "symbol": "sigma_f", "label": "Flexural Stress (σf)", "formula": "(3 * F * L) / (2 * b * d^2)", "unit": "MPa", "precision": 2 },
+    { "symbol": "eps_f", "label": "Flexural Strain (εf)", "formula": "((6 * D * d) / (L^2)) * 100", "unit": "%", "precision": 3 },
+    { "symbol": "E_f", "label": "Flexural Modulus (Ef)", "formula": "(L^3 * F) / (4 * b * d^3 * D)", "unit": "MPa", "precision": 0 }
+  ]
+}

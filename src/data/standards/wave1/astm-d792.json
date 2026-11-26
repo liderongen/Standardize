@@ -1,0 +1,36 @@
+{
+  "id": "astm-d792",
+  "code": "ASTM D792",
+  "title": "Standard Test Methods for Density and Specific Gravity of Plastics by Displacement",
+  "edition": "2020",
+  "wave": 1,
+  "category": "Mechanical & Materials Testing",
+  "subcategory": "Density & Specific Gravity",
+  "equivalentIds": ["iso-1183"],
+  "template": "density_immersion_2d",
+  "presets": [
+    {
+      "name": "Polycarbonate in Distilled Water (23 °C)",
+      "values": { "a": 12.0, "w": 0.45, "b": 2.45, "rhoL": 0.9975 }
+    },
+    {
+      "name": "PTFE High-Density Sample in Water",
+      "values": { "a": 21.8, "w": 0.45, "b": 12.25, "rhoL": 0.9975 }
+    }
+  ],
+  "variables": [
+    { "symbol": "a", "label": "Apparent Mass in Air", "group": "geometry", "unitFamily": "mass", "defaultUnit": "g", "defaultValue": 12.0, "min": 0.1, "max": 500, "description": "Apparent mass of specimen in air without wire." },
+    { "symbol": "w", "label": "Partially Immersed Wire Mass", "group": "geometry", "unitFamily": "mass", "defaultUnit": "g", "defaultValue": 0.45, "min": 0, "max": 50, "description": "Apparent mass of partially immersed suspension wire." },
+    { "symbol": "b", "label": "Immersed Specimen + Wire Mass", "group": "load_test", "unitFamily": "mass", "defaultUnit": "g", "defaultValue": 2.45, "min": -50, "max": 500, "description": "Apparent mass of specimen and wire when immersed in liquid." },
+    { "symbol": "rhoL", "label": "Immersion Liquid Density", "group": "load_test", "unitFamily": "density", "defaultUnit": "g/cm³", "defaultValue": 0.9975, "min": 0.5, "max": 2.0, "description": "Density of immersion liquid at test temperature (water at 23 °C = 0.9975 g/cm³)." }
+  ],
+  "constraints": [
+    { "expression": "(a + w - b) > 0", "message": "Buoyancy denominator (a + w − b) must be strictly positive." },
+    { "expression": "a > 0 and rhoL > 0", "message": "Specimen mass in air (a) and liquid density (rhoL) must be positive." }
+  ],
+  "calculations": [
+    { "symbol": "sp_gr", "label": "Specific Gravity (sp gr 23/23 °C)", "formula": "a / (a + w - b)", "unit": "", "precision": 4 },
+    { "symbol": "rho", "label": "Specimen Density (ρ)", "formula": "sp_gr * rhoL", "unit": "g/cm³", "precision": 4 },
+    { "symbol": "V_disp", "label": "Displaced Specimen Volume", "formula": "(a + w - b) / rhoL", "unit": "cm³", "precision": 3 }
+  ]
+}

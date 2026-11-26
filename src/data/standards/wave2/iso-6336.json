@@ -1,0 +1,42 @@
+{
+  "id": "iso-6336",
+  "code": "ISO 6336",
+  "title": "Calculation of Load Capacity of Spur and Helical Gears (Tooth Bending & Contact Stress)",
+  "edition": "2019",
+  "wave": 2,
+  "category": "Machine Design & Tolerances",
+  "subcategory": "Spur & Helical Gears",
+  "equivalentIds": [],
+  "template": "spur_gear_2d",
+  "presets": [
+    {
+      "name": "Module 3 Industrial Spur Pair (20:40)",
+      "values": { "mn": 3, "z1": 20, "z2": 40, "b": 30, "alpha": 20, "T": 150 }
+    },
+    {
+      "name": "Module 5 Heavy Gearbox Pair (18:54)",
+      "values": { "mn": 5, "z1": 18, "z2": 54, "b": 55, "alpha": 20, "T": 620 }
+    }
+  ],
+  "variables": [
+    { "symbol": "mn", "label": "Normal Module", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 3, "min": 0.5, "max": 25, "description": "Standard metric tooth module." },
+    { "symbol": "z1", "label": "Pinion Tooth Count (z1)", "group": "geometry", "unitFamily": "dimensionless", "defaultUnit": "", "defaultValue": 20, "min": 12, "max": 120, "description": "Number of teeth on the driving pinion." },
+    { "symbol": "z2", "label": "Wheel Tooth Count (z2)", "group": "geometry", "unitFamily": "dimensionless", "defaultUnit": "", "defaultValue": 40, "min": 14, "max": 200, "description": "Number of teeth on the driven gear wheel." },
+    { "symbol": "b", "label": "Face Width", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 30, "min": 4, "max": 300, "description": "Active gear tooth face width." },
+    { "symbol": "alpha", "label": "Pressure Angle (α)", "group": "geometry", "unitFamily": "angle", "defaultUnit": "deg", "defaultValue": 20, "min": 14.5, "max": 25, "description": "Standard involute profile pressure angle (typically 20°)." },
+    { "symbol": "T", "label": "Pinion Input Torque", "group": "load_test", "unitFamily": "energy", "defaultUnit": "N·m", "defaultValue": 150, "min": 1, "max": 50000, "description": "Nominal transmitted torque at the pinion shaft." }
+  ],
+  "constraints": [
+    { "expression": "z1 >= 17", "message": "Standard 20° spur pinions with z1 < 17 require positive profile shift to avoid tooth undercut." },
+    { "expression": "mn > 0 and b > 0 and T > 0", "message": "Module (mn), face width (b), and torque (T) must be strictly positive." }
+  ],
+  "calculations": [
+    { "symbol": "d1", "label": "Pinion Pitch Diameter (d1)", "formula": "mn * z1", "unit": "mm", "precision": 2 },
+    { "symbol": "d2", "label": "Wheel Pitch Diameter (d2)", "formula": "mn * z2", "unit": "mm", "precision": 2 },
+    { "symbol": "a_cd", "label": "Center Distance (a)", "formula": "(d1 + d2) / 2", "unit": "mm", "precision": 2 },
+    { "symbol": "u", "label": "Gear Ratio (u = z2 / z1)", "formula": "z2 / z1", "unit": "", "precision": 2 },
+    { "symbol": "Ft", "label": "Nominal Tangential Force (Ft)", "formula": "(2000 * T) / d1", "unit": "N", "precision": 1 },
+    { "symbol": "sigma_F0", "label": "Nominal Tooth Root Bending Stress (σF0)", "formula": "(Ft / (b * mn)) * 2.45", "unit": "MPa", "precision": 1 },
+    { "symbol": "sigma_H0", "label": "Nominal Contact Stress Steel-Steel (σH0)", "formula": "189.8 * sqrt((Ft / (b * d1)) * ((u + 1) / u) * (2 / (sin(alpha * pi / 180) * cos(alpha * pi / 180))))", "unit": "MPa", "precision": 1 }
+  ]
+}

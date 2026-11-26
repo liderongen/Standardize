@@ -1,0 +1,36 @@
+{
+  "id": "astm-d3518",
+  "code": "ASTM D3518",
+  "title": "Standard Test Method for In-Plane Shear Response of Polymer Matrix Composites (±45° Laminate)",
+  "edition": "2018",
+  "wave": 3,
+  "category": "Polymers, Composites & Thermal",
+  "subcategory": "Composites Shear",
+  "equivalentIds": [],
+  "template": "dogbone_2d",
+  "presets": [
+    {
+      "name": "[+45/−45]4s Carbon/Epoxy Coupon",
+      "values": { "LO": 250, "G": 138, "W": 25, "T": 2.0, "F": 8200, "eps_x": 0.008, "eps_y": -0.0064 }
+    }
+  ],
+  "variables": [
+    { "symbol": "LO", "label": "Overall Coupon Length", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 250, "min": 150, "max": 350, "description": "Total length of ±45° composite tension coupon." },
+    { "symbol": "G", "label": "Gauge Length", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 138, "min": 50, "max": 220, "description": "Gauge span between grips." },
+    { "symbol": "W", "label": "Coupon Width", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 25, "min": 15, "max": 40, "description": "Nominal coupon width (25 mm standard)." },
+    { "symbol": "T", "label": "Laminate Thickness", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 2.0, "min": 1.0, "max": 8, "description": "Thickness of symmetric ±45° laminate." },
+    { "symbol": "F", "label": "Axial Tensile Load (P)", "group": "load_test", "unitFamily": "force", "defaultUnit": "N", "defaultValue": 8200, "min": 0, "max": 200000, "description": "Applied axial load on the ±45° laminate." },
+    { "symbol": "eps_x", "label": "Longitudinal Strain (εx)", "group": "load_test", "unitFamily": "dimensionless", "defaultUnit": "", "defaultValue": 0.008, "min": 0.0005, "max": 0.1, "description": "Axial normal strain measured by rosette gauge." },
+    { "symbol": "eps_y", "label": "Transverse Strain (εy)", "group": "load_test", "unitFamily": "dimensionless", "defaultUnit": "", "defaultValue": -0.0064, "min": -0.1, "max": 0.01, "description": "Transverse normal strain measured by rosette gauge (negative)." }
+  ],
+  "constraints": [
+    { "expression": "(eps_x - eps_y) > 0", "message": "Engineering shear strain γ12 = (εx − εy) must be strictly positive." },
+    { "expression": "W > 0 and T > 0", "message": "Coupon width (W) and thickness (T) must be positive." }
+  ],
+  "calculations": [
+    { "symbol": "A0", "label": "Cross-Sectional Area (A0)", "formula": "W * T", "unit": "mm²", "precision": 2 },
+    { "symbol": "tau_12", "label": "In-Plane Shear Stress (τ12 = F / 2A0)", "formula": "F / (2 * A0)", "unit": "MPa", "precision": 2 },
+    { "symbol": "gamma_12", "label": "Engineering Shear Strain (γ12 = εx − εy)", "formula": "eps_x - eps_y", "unit": "", "precision": 4 },
+    { "symbol": "G_12", "label": "In-Plane Shear Chord Modulus (G12)", "formula": "(tau_12 / gamma_12) / 1000", "unit": "GPa", "precision": 2 }
+  ]
+}

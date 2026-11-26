@@ -1,0 +1,35 @@
+{
+  "id": "iso-8302",
+  "code": "ISO 8302",
+  "title": "Thermal Insulation — Determination of Steady-State Thermal Resistance and Related Properties (Guarded Hot Plate)",
+  "edition": "1991",
+  "wave": 3,
+  "category": "Polymers, Composites & Thermal",
+  "subcategory": "Thermal Conductivity",
+  "equivalentIds": ["astm-c177"],
+  "template": "mfr_extruder_2d",
+  "presets": [
+    {
+      "name": "Extruded Polystyrene XPS (60 mm)",
+      "values": { "Q": 1.48, "d": 60, "A": 0.16, "dT": 18 }
+    },
+    {
+      "name": "Aerogel Blanket (20 mm)",
+      "values": { "Q": 2.4, "d": 20, "A": 0.16, "dT": 20 }
+    }
+  ],
+  "variables": [
+    { "symbol": "Q", "label": "Heat Flow Rate (Φ)", "group": "load_test", "unitFamily": "power", "defaultUnit": "W", "defaultValue": 1.48, "min": 0.05, "max": 500, "description": "Average heat flow rate through the metering section." },
+    { "symbol": "d", "label": "Specimen Thickness (d)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 60, "min": 2, "max": 200, "description": "Average thickness of the thermal insulation specimen." },
+    { "symbol": "A", "label": "Metering Area (A)", "group": "geometry", "unitFamily": "dimensionless", "defaultUnit": "m²", "defaultValue": 0.16, "min": 0.01, "max": 2.0, "description": "Effective metering plate surface area." },
+    { "symbol": "dT", "label": "Surface Temperature Difference (ΔT)", "group": "load_test", "unitFamily": "temperature", "defaultUnit": "K", "defaultValue": 18, "min": 1, "max": 200, "description": "Temperature difference T1 − T2 across specimen faces." }
+  ],
+  "constraints": [
+    { "expression": "Q > 0 and d > 0 and A > 0 and dT > 0", "message": "Heat flow (Q), thickness (d), metering area (A), and ΔT must be strictly positive." }
+  ],
+  "calculations": [
+    { "symbol": "q_flux", "label": "Heat Flux Density (q)", "formula": "Q / A", "unit": "W/m²", "precision": 2 },
+    { "symbol": "lambda", "label": "Thermal Conductivity (λ)", "formula": "(Q * (d / 1000)) / (A * dT)", "unit": "W/(m·K)", "precision": 4 },
+    { "symbol": "R_th", "label": "Thermal Resistance (R)", "formula": "(A * dT) / Q", "unit": "m²·K/W", "precision": 3 }
+  ]
+}

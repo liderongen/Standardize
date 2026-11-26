@@ -1,0 +1,40 @@
+{
+  "id": "astm-d3039",
+  "code": "ASTM D3039",
+  "title": "Standard Test Method for Tensile Properties of Polymer Matrix Composite Materials",
+  "edition": "2017",
+  "wave": 3,
+  "category": "Polymers, Composites & Thermal",
+  "subcategory": "Composites Tensile",
+  "equivalentIds": [],
+  "template": "dogbone_2d",
+  "presets": [
+    {
+      "name": "0° Unidirectional CFRP (250 × 15 × 1.0 mm)",
+      "values": { "LO": 250, "G": 138, "W": 15, "T": 1.0, "F": 31500, "eps_x": 0.015, "eps_y": -0.0045 }
+    },
+    {
+      "name": "Balanced [0/90]s Glass/Epoxy (250 × 25 × 2.5 mm)",
+      "values": { "LO": 250, "G": 138, "W": 25, "T": 2.5, "F": 28000, "eps_x": 0.018, "eps_y": -0.0027 }
+    }
+  ],
+  "variables": [
+    { "symbol": "LO", "label": "Overall Coupon Length", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 250, "min": 150, "max": 400, "description": "Total length of straight-sided composite coupon." },
+    { "symbol": "G", "label": "Gauge Length", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 138, "min": 50, "max": 250, "description": "Unsupported gauge length between bonded end tabs." },
+    { "symbol": "W", "label": "Coupon Width", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 15, "min": 10, "max": 50, "description": "Constant width of straight-sided composite strip." },
+    { "symbol": "T", "label": "Laminate Thickness", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 1.0, "min": 0.4, "max": 12, "description": "Total cured laminate thickness." },
+    { "symbol": "F", "label": "Axial Tensile Load (P)", "group": "load_test", "unitFamily": "force", "defaultUnit": "N", "defaultValue": 31500, "min": 0, "max": 500000, "description": "Measured axial load at failure or chord interval." },
+    { "symbol": "eps_x", "label": "Longitudinal Strain (εx)", "group": "load_test", "unitFamily": "dimensionless", "defaultUnit": "", "defaultValue": 0.015, "min": 0.0005, "max": 0.1, "description": "Measured axial tensile strain (dimensionless)." },
+    { "symbol": "eps_y", "label": "Transverse Strain (εy)", "group": "load_test", "unitFamily": "dimensionless", "defaultUnit": "", "defaultValue": -0.0045, "min": -0.05, "max": 0.01, "description": "Measured transverse contraction strain (negative under tension)." }
+  ],
+  "constraints": [
+    { "expression": "G < LO", "message": "Gauge length (G) must be shorter than overall coupon length (LO)." },
+    { "expression": "W > 0 and T > 0 and eps_x > 0", "message": "Width (W), thickness (T), and longitudinal strain (eps_x) must be positive." }
+  ],
+  "calculations": [
+    { "symbol": "A0", "label": "Laminate Cross-Sectional Area", "formula": "W * T", "unit": "mm²", "precision": 2 },
+    { "symbol": "F_tu", "label": "Tensile Strength (Ftu)", "formula": "F / A0", "unit": "MPa", "precision": 1 },
+    { "symbol": "E_chord", "label": "Tensile Chord Modulus (E)", "formula": "(F_tu / eps_x) / 1000", "unit": "GPa", "precision": 2 },
+    { "symbol": "nu_xy", "label": "Poisson's Ratio (νxy)", "formula": "-eps_y / eps_x", "unit": "", "precision": 3 }
+  ]
+}

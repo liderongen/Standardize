@@ -1,0 +1,43 @@
+{
+  "id": "iso-6892-1",
+  "code": "ISO 6892-1",
+  "title": "Metallic Materials — Tensile Testing at Room Temperature",
+  "edition": "2019",
+  "wave": 1,
+  "category": "Mechanical & Materials Testing",
+  "subcategory": "Metallic Tensile",
+  "equivalentIds": ["astm-e8"],
+  "template": "dogbone_2d",
+  "presets": [
+    {
+      "name": "Proportional Flat (b1=12.5 mm, L0=50 mm)",
+      "values": { "l3": 200, "l1": 75, "L0": 50, "b2": 20, "b1": 12.5, "h": 6.3, "r": 12.5, "F": 33000, "dL": 0.1 }
+    },
+    {
+      "name": "Thin Sheet Non-Proportional (b1=20 mm, L0=80 mm)",
+      "values": { "l3": 250, "l1": 120, "L0": 80, "b2": 30, "b1": 20, "h": 2, "r": 20, "F": 16800, "dL": 0.16 }
+    }
+  ],
+  "variables": [
+    { "symbol": "l3", "label": "Total Length", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 200, "min": 80, "max": 450, "description": "Total test piece length." },
+    { "symbol": "l1", "label": "Parallel Length (Lc)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 75, "min": 20, "max": 250, "description": "Length of parallel reduced section." },
+    { "symbol": "L0", "label": "Original Gauge Length", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 50, "min": 10, "max": 200, "description": "Initial gauge length prior to application of force." },
+    { "symbol": "b2", "label": "Grip Head Width", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 20, "min": 8, "max": 60, "description": "Width of clamped grip heads." },
+    { "symbol": "b1", "label": "Parallel Section Width", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 12.5, "min": 4, "max": 40, "description": "Width of parallel reduced section." },
+    { "symbol": "h", "label": "Thickness (a0)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 6.3, "min": 0.2, "max": 25, "description": "Original thickness of flat test piece." },
+    { "symbol": "r", "label": "Transition Radius", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 12.5, "min": 4, "max": 50, "description": "Shoulder transition radius." },
+    { "symbol": "F", "label": "Applied Tensile Force", "group": "load_test", "unitFamily": "force", "defaultUnit": "N", "defaultValue": 33000, "min": 0, "max": 500000, "description": "Applied tensile force." },
+    { "symbol": "dL", "label": "Extension (ΔL)", "group": "load_test", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 0.1, "min": 0.001, "max": 100, "description": "Measured extension over L0." }
+  ],
+  "constraints": [
+    { "expression": "b1 < b2", "message": "Parallel section width (b1) must be less than grip head width (b2)." },
+    { "expression": "L0 < l1 and l1 < l3", "message": "Gauge length (L0) must be shorter than parallel length (l1), and l1 shorter than total length (l3)." }
+  ],
+  "calculations": [
+    { "symbol": "S0", "label": "Original Cross-Sectional Area (S0)", "formula": "b1 * h", "unit": "mm²", "precision": 2 },
+    { "symbol": "L0_prop", "label": "Proportional Gauge Length (5.65√S0)", "formula": "5.65 * sqrt(S0)", "unit": "mm", "precision": 1 },
+    { "symbol": "R_stress", "label": "Engineering Stress (R)", "formula": "F / S0", "unit": "MPa", "precision": 1 },
+    { "symbol": "e_pct", "label": "Percentage Extension", "formula": "(dL / L0) * 100", "unit": "%", "precision": 3 },
+    { "symbol": "E_mod", "label": "Apparent Elastic Modulus (E)", "formula": "(R_stress / (dL / L0)) / 1000", "unit": "GPa", "precision": 1 }
+  ]
+}

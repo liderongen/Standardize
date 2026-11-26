@@ -1,0 +1,36 @@
+{
+  "id": "iso-180",
+  "code": "ISO 180",
+  "title": "Plastics — Determination of Izod Impact Strength",
+  "edition": "2019",
+  "wave": 1,
+  "category": "Mechanical & Materials Testing",
+  "subcategory": "Impact Testing",
+  "equivalentIds": ["astm-d256"],
+  "template": "impact_notched_2d",
+  "presets": [
+    {
+      "name": "Type 1A Notched (80 × 10 × 4 mm, bN = 8 mm)",
+      "values": { "h": 10, "b": 4, "bN": 8.0, "Ec": 0.48 }
+    },
+    {
+      "name": "Type 1B Notched (h = 10 mm, b = 4 mm, bN = 6 mm)",
+      "values": { "h": 10, "b": 4, "bN": 6.0, "Ec": 0.34 }
+    }
+  ],
+  "variables": [
+    { "symbol": "h", "label": "Specimen Width (b in ISO)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 10, "min": 5, "max": 20, "description": "Total width of the bar across the notch plane (nominal 10 mm)." },
+    { "symbol": "b", "label": "Specimen Thickness (h in ISO)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 4, "min": 2, "max": 12, "description": "Thickness of the bar parallel to the notch root (nominal 4 mm)." },
+    { "symbol": "bN", "label": "Remaining Width at Notch", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 8.0, "min": 3, "max": 15, "description": "Remaining width behind the V-notch (nominal 8.0 mm for Type A)." },
+    { "symbol": "Ec", "label": "Corrected Absorbed Energy", "group": "load_test", "unitFamily": "energy", "defaultUnit": "J", "defaultValue": 0.48, "min": 0.001, "max": 50, "description": "Corrected impact energy absorbed by the test specimen." }
+  ],
+  "constraints": [
+    { "expression": "bN < h", "message": "Remaining width (bN) must be strictly less than total width (h)." },
+    { "expression": "b > 0 and bN > 0", "message": "Specimen thickness (b) and remaining width (bN) must be positive." }
+  ],
+  "calculations": [
+    { "symbol": "A_N", "label": "Net Remaining Cross-Sectional Area", "formula": "b * bN", "unit": "mm²", "precision": 2 },
+    { "symbol": "a_iN", "label": "Izod Notched Impact Strength (aiN)", "formula": "(Ec / A_N) * 1000", "unit": "kJ/m²", "precision": 2 },
+    { "symbol": "I_line", "label": "Equivalent Energy per Unit Thickness", "formula": "(Ec / b) * 1000", "unit": "J/m", "precision": 1 }
+  ]
+}

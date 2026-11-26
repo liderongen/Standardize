@@ -1,0 +1,35 @@
+{
+  "id": "astm-e384",
+  "code": "ASTM E384",
+  "title": "Standard Test Method for Microindentation Hardness of Materials (Vickers)",
+  "edition": "2022",
+  "wave": 1,
+  "category": "Mechanical & Materials Testing",
+  "subcategory": "Hardness Testing",
+  "equivalentIds": ["iso-6507"],
+  "template": "hardness_indenter_2d",
+  "presets": [
+    {
+      "name": "HV 0.5 (4.903 N Micro-Vickers)",
+      "values": { "F": 4.903, "d1": 0.062, "d2": 0.063 }
+    },
+    {
+      "name": "HV 1 (9.807 N Vickers)",
+      "values": { "F": 9.807, "d1": 0.088, "d2": 0.089 }
+    }
+  ],
+  "variables": [
+    { "symbol": "F", "label": "Test Force", "group": "load_test", "unitFamily": "force", "defaultUnit": "N", "defaultValue": 4.903, "min": 0.098, "max": 980.7, "description": "Applied diamond pyramid indentation test force." },
+    { "symbol": "d1", "label": "Indentation Diagonal 1", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 0.062, "min": 0.005, "max": 5, "description": "First optical diagonal length of the diamond indentation." },
+    { "symbol": "d2", "label": "Indentation Diagonal 2", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 0.063, "min": 0.005, "max": 5, "description": "Second perpendicular optical diagonal length." }
+  ],
+  "constraints": [
+    { "expression": "d1 > 0 and d2 > 0 and F > 0", "message": "Test force (F) and both indentation diagonals (d1, d2) must be positive." },
+    { "expression": "abs(d1 - d2) / ((d1 + d2) / 2) <= 0.05", "message": "ASTM E384 advises that diagonals d1 and d2 should not differ by more than 5% for symmetric indentation." }
+  ],
+  "calculations": [
+    { "symbol": "d_avg", "label": "Mean Diagonal Length (d)", "formula": "(d1 + d2) / 2", "unit": "mm", "precision": 4 },
+    { "symbol": "HV", "label": "Vickers Hardness Number (HV)", "formula": "(0.189093 * F) / (d_avg^2)", "unit": "HV", "precision": 1 },
+    { "symbol": "H_GPa", "label": "Equivalent Vickers Hardness (GPa)", "formula": "(0.00185437 * F) / (d_avg^2)", "unit": "GPa", "precision": 2 }
+  ]
+}

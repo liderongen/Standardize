@@ -1,0 +1,34 @@
+{
+  "id": "iso-1133",
+  "code": "ISO 1133",
+  "title": "Plastics — Determination of Melt Mass-Flow Rate (MFR) and Melt Volume-Flow Rate (MVR)",
+  "edition": "2022",
+  "wave": 3,
+  "category": "Polymers, Composites & Thermal",
+  "subcategory": "Melt Flow Rate",
+  "equivalentIds": ["astm-d1238"],
+  "template": "mfr_extruder_2d",
+  "presets": [
+    {
+      "name": "ABS (220 °C / 10 kg)",
+      "values": { "m": 0.9, "t": 30, "rho": 0.94, "T_test": 220 }
+    },
+    {
+      "name": "Polycarbonate (300 °C / 1.2 kg)",
+      "values": { "m": 0.55, "t": 30, "rho": 1.06, "T_test": 300 }
+    }
+  ],
+  "variables": [
+    { "symbol": "m", "label": "Collected Extrudate Mass (m)", "group": "load_test", "unitFamily": "mass", "defaultUnit": "g", "defaultValue": 0.9, "min": 0.01, "max": 50, "description": "Average mass of extrudate cut over reference time t." },
+    { "symbol": "t", "label": "Cut-Off Time Interval (t)", "group": "load_test", "unitFamily": "time", "defaultUnit": "s", "defaultValue": 30, "min": 1, "max": 600, "description": "Timed extrudate cut-off interval." },
+    { "symbol": "rho", "label": "Polymer Melt Density (ρ)", "group": "geometry", "unitFamily": "density", "defaultUnit": "g/cm³", "defaultValue": 0.94, "min": 0.5, "max": 2.5, "description": "Density of the molten thermoplastic at test temperature." },
+    { "symbol": "T_test", "label": "Test Temperature", "group": "load_test", "unitFamily": "temperature", "defaultUnit": "°C", "defaultValue": 220, "min": 100, "max": 400, "description": "Cylinder test temperature per ISO 1133-1." }
+  ],
+  "constraints": [
+    { "expression": "m > 0 and t > 0 and rho > 0", "message": "Extrudate mass (m), time interval (t), and melt density (rho) must be positive." }
+  ],
+  "calculations": [
+    { "symbol": "MFR", "label": "Melt Mass-Flow Rate (MFR)", "formula": "(600 * m) / t", "unit": "g/10 min", "precision": 2 },
+    { "symbol": "MVR", "label": "Melt Volume-Flow Rate (MVR)", "formula": "MFR / rho", "unit": "cm³/10 min", "precision": 2 }
+  ]
+}

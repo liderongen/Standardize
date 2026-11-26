@@ -1,0 +1,36 @@
+{
+  "id": "iso-6721",
+  "code": "ISO 6721",
+  "title": "Plastics — Determination of Dynamic Mechanical Properties (Storage & Loss Moduli)",
+  "edition": "2019",
+  "wave": 3,
+  "category": "Polymers, Composites & Thermal",
+  "subcategory": "Dynamic Mechanical Analysis",
+  "equivalentIds": ["astm-d4065"],
+  "template": "mfr_extruder_2d",
+  "presets": [
+    {
+      "name": "Semi-Crystalline Thermoplastic (δ = 8°)",
+      "values": { "sigma0": 9.8, "eps0": 0.005, "delta": 8 }
+    },
+    {
+      "name": "Elastomeric Damping Peak (δ = 35°)",
+      "values": { "sigma0": 1.6, "eps0": 0.01, "delta": 35 }
+    }
+  ],
+  "variables": [
+    { "symbol": "sigma0", "label": "Oscillatory Stress Amplitude (σ0)", "group": "load_test", "unitFamily": "stress", "defaultUnit": "MPa", "defaultValue": 9.8, "min": 0.01, "max": 500, "description": "Sinusoidal stress amplitude." },
+    { "symbol": "eps0", "label": "Oscillatory Strain Amplitude (ε0)", "group": "geometry", "unitFamily": "dimensionless", "defaultUnit": "", "defaultValue": 0.005, "min": 0.0001, "max": 0.1, "description": "Sinusoidal strain amplitude (dimensionless)." },
+    { "symbol": "delta", "label": "Phase Angle (δ)", "group": "load_test", "unitFamily": "angle", "defaultUnit": "deg", "defaultValue": 8, "min": 0.1, "max": 89, "description": "Phase lag between dynamic stress and dynamic strain." }
+  ],
+  "constraints": [
+    { "expression": "delta > 0 and delta < 90", "message": "Phase angle (delta) must lie between 0° and 90°." },
+    { "expression": "sigma0 > 0 and eps0 > 0", "message": "Stress amplitude (sigma0) and strain amplitude (eps0) must be positive." }
+  ],
+  "calculations": [
+    { "symbol": "E_star", "label": "Dynamic Complex Modulus (E*)", "formula": "sigma0 / eps0", "unit": "MPa", "precision": 1 },
+    { "symbol": "E_prime", "label": "Storage Modulus (E')", "formula": "E_star * cos(delta * pi / 180)", "unit": "MPa", "precision": 1 },
+    { "symbol": "E_double", "label": "Loss Modulus (E'')", "formula": "E_star * sin(delta * pi / 180)", "unit": "MPa", "precision": 1 },
+    { "symbol": "tan_delta", "label": "Damping Factor (tan δ)", "formula": "E_double / E_prime", "unit": "", "precision": 4 }
+  ]
+}

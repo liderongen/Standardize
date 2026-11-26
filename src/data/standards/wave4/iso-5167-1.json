@@ -1,0 +1,38 @@
+{
+  "id": "iso-5167-1",
+  "code": "ISO 5167-1/2",
+  "title": "Measurement of Fluid Flow by Means of Pressure Differential Devices — Concentric Orifice Plates",
+  "edition": "2022",
+  "wave": 4,
+  "category": "Fluids, Acoustics & Electrical",
+  "subcategory": "Differential Pressure Flow",
+  "equivalentIds": [],
+  "template": "orifice_flow_2d",
+  "presets": [
+    {
+      "name": "DN100 Water Pipe (β = 0.60, Δp = 25 kPa)",
+      "values": { "D": 100, "d": 60, "dp": 25000, "rho1": 998, "C": 0.605, "eps": 1.0 }
+    },
+    {
+      "name": "DN150 Compressed Air Line (β = 0.50)",
+      "values": { "D": 150, "d": 75, "dp": 12000, "rho1": 5.8, "C": 0.602, "eps": 0.96 }
+    }
+  ],
+  "variables": [
+    { "symbol": "D", "label": "Upstream Pipe Bore (D)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 100, "min": 50, "max": 1000, "description": "Internal diameter of upstream circular pipe." },
+    { "symbol": "d", "label": "Orifice Bore Diameter (d)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 60, "min": 12.5, "max": 750, "description": "Diameter of concentric sharp-edged orifice opening." },
+    { "symbol": "dp", "label": "Differential Pressure (Δp)", "group": "load_test", "unitFamily": "pressure", "defaultUnit": "Pa", "defaultValue": 25000, "min": 10, "max": 500000, "description": "Static pressure drop measured across upstream and downstream taps." },
+    { "symbol": "rho1", "label": "Upstream Fluid Density (ρ1)", "group": "load_test", "unitFamily": "density", "defaultUnit": "kg/m³", "defaultValue": 998, "min": 0.1, "max": 2000, "description": "Fluid density at upstream pressure tapping plane." },
+    { "symbol": "C", "label": "Discharge Coefficient (C)", "group": "geometry", "unitFamily": "dimensionless", "defaultUnit": "", "defaultValue": 0.605, "min": 0.5, "max": 0.75, "description": "Reader-Harris/Gallagher orifice discharge coefficient." },
+    { "symbol": "eps", "label": "Expansibility Factor (ε)", "group": "load_test", "unitFamily": "dimensionless", "defaultUnit": "", "defaultValue": 1.0, "min": 0.7, "max": 1.0, "description": "Compressibility expansibility factor (1.0 for incompressible liquids)." }
+  ],
+  "constraints": [
+    { "expression": "d / D >= 0.1 and d / D <= 0.75", "message": "ISO 5167-2 restricts orifice diameter ratio β = d/D strictly between 0.10 and 0.75." },
+    { "expression": "D >= 50 and d >= 12.5", "message": "ISO 5167-2 applies to pipe diameters D ≥ 50 mm and orifice bores d ≥ 12.5 mm." }
+  ],
+  "calculations": [
+    { "symbol": "beta", "label": "Diameter Ratio (β = d / D)", "formula": "d / D", "unit": "", "precision": 3 },
+    { "symbol": "qm", "label": "Mass Flow Rate (qm)", "formula": "(C / sqrt(1 - beta^4)) * eps * (pi / 4) * ((d / 1000)^2) * sqrt(2 * dp * rho1)", "unit": "kg/s", "precision": 3 },
+    { "symbol": "qv", "label": "Volumetric Flow Rate (qv)", "formula": "(qm / rho1) * 3600", "unit": "m³/h", "precision": 2 }
+  ]
+}

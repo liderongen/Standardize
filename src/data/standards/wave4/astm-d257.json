@@ -1,0 +1,37 @@
+{
+  "id": "astm-d257",
+  "code": "ASTM D257",
+  "title": "Standard Test Methods for DC Resistance or Conductance of Insulating Materials",
+  "edition": "2014",
+  "wave": 4,
+  "category": "Fluids, Acoustics & Electrical",
+  "subcategory": "Electrical Resistivity",
+  "equivalentIds": [],
+  "template": "acoustic_probe_2d",
+  "presets": [
+    {
+      "name": "FR-4 Epoxy Laminate (500 V DC, 2 mm)",
+      "values": { "V": 500, "I": 2.5, "t": 2.0, "A": 20.0, "P": 160, "g": 2.0 }
+    },
+    {
+      "name": "Static-Dissipative Polymer Sheet (100 V DC)",
+      "values": { "V": 100, "I": 500, "t": 1.5, "A": 20.0, "P": 160, "g": 2.0 }
+    }
+  ],
+  "variables": [
+    { "symbol": "V", "label": "Applied DC Test Voltage (V)", "group": "load_test", "unitFamily": "voltage", "defaultUnit": "V", "defaultValue": 500, "min": 1, "max": 10000, "description": "Regulated DC electrification voltage applied across electrodes." },
+    { "symbol": "I", "label": "Measured Leakage Current (I)", "group": "load_test", "unitFamily": "current", "defaultUnit": "nA", "defaultValue": 2.5, "min": 0.001, "max": 1000000, "description": "Measured steady-state DC current in nanoamperes (1 nA = 10⁻⁹ A)." },
+    { "symbol": "t", "label": "Specimen Thickness (t)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 2.0, "min": 0.05, "max": 25, "description": "Average thickness of insulating sheet." },
+    { "symbol": "A", "label": "Effective Guarded Area (A)", "group": "geometry", "unitFamily": "dimensionless", "defaultUnit": "cm²", "defaultValue": 20.0, "min": 0.5, "max": 200, "description": "Effective area of the guarded measuring electrode." },
+    { "symbol": "P", "label": "Effective Guard Perimeter (P)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 160, "min": 20, "max": 600, "description": "Effective perimeter of the guarded electrode for surface resistivity." },
+    { "symbol": "g", "label": "Electrode Guard Gap (g)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 2.0, "min": 0.5, "max": 20, "description": "Radial gap distance between guarded and guard ring electrodes." }
+  ],
+  "constraints": [
+    { "expression": "V > 0 and I > 0 and t > 0 and A > 0 and P > 0 and g > 0", "message": "Voltage (V), current (I), thickness (t), area (A), perimeter (P), and gap (g) must be strictly positive." }
+  ],
+  "calculations": [
+    { "symbol": "R_dc", "label": "Measured DC Resistance (R = V / I)", "formula": "V / (I * 1e-9)", "unit": "Ω", "precision": 0 },
+    { "symbol": "rho_v", "label": "Volume Resistivity (ρv = A·R / t)", "formula": "(A / (t / 10)) * R_dc", "unit": "Ω·cm", "precision": 0 },
+    { "symbol": "rho_s", "label": "Surface Resistivity (ρs = P·R / g)", "formula": "(P / g) * R_dc", "unit": "Ω/sq", "precision": 0 }
+  ]
+}

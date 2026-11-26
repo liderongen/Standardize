@@ -1,0 +1,44 @@
+{
+  "id": "iso-286-1",
+  "code": "ISO 286-1/2",
+  "title": "Geometrical Product Specifications — ISO Code System for Tolerances on Linear Sizes (Limits & Fits)",
+  "edition": "2010",
+  "wave": 2,
+  "category": "Machine Design & Tolerances",
+  "subcategory": "Limits & Fits",
+  "equivalentIds": [],
+  "template": "shaft_hole_fit_2d",
+  "presets": [
+    {
+      "name": "H7/g6 Clearance Fit (Ø50 mm)",
+      "values": { "D": 50, "ES": 25, "EI": 0, "es": -9, "ei": -25 }
+    },
+    {
+      "name": "H7/k6 Transition Fit (Ø50 mm)",
+      "values": { "D": 50, "ES": 25, "EI": 0, "es": 18, "ei": 2 }
+    },
+    {
+      "name": "H7/p6 Interference Fit (Ø50 mm)",
+      "values": { "D": 50, "ES": 25, "EI": 0, "es": 42, "ei": 26 }
+    }
+  ],
+  "variables": [
+    { "symbol": "D", "label": "Nominal Basic Diameter", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 50, "min": 1, "max": 500, "description": "Basic nominal diameter of mating hole and shaft." },
+    { "symbol": "ES", "label": "Hole Upper Deviation (ES)", "group": "geometry", "unitFamily": "length", "defaultUnit": "μm", "defaultValue": 25, "min": -500, "max": 500, "description": "Upper limit deviation of the hole relative to zero line." },
+    { "symbol": "EI", "label": "Hole Lower Deviation (EI)", "group": "geometry", "unitFamily": "length", "defaultUnit": "μm", "defaultValue": 0, "min": -500, "max": 500, "description": "Lower limit deviation of the hole relative to zero line." },
+    { "symbol": "es", "label": "Shaft Upper Deviation (es)", "group": "load_test", "unitFamily": "length", "defaultUnit": "μm", "defaultValue": -9, "min": -500, "max": 500, "description": "Upper limit deviation of the shaft relative to zero line." },
+    { "symbol": "ei", "label": "Shaft Lower Deviation (ei)", "group": "load_test", "unitFamily": "length", "defaultUnit": "μm", "defaultValue": -25, "min": -500, "max": 500, "description": "Lower limit deviation of the shaft relative to zero line." }
+  ],
+  "constraints": [
+    { "expression": "ES > EI", "message": "Hole upper deviation (ES) must be strictly greater than hole lower deviation (EI)." },
+    { "expression": "es > ei", "message": "Shaft upper deviation (es) must be strictly greater than shaft lower deviation (ei)." }
+  ],
+  "calculations": [
+    { "symbol": "IT_hole", "label": "Hole Tolerance Band (ES − EI)", "formula": "ES - EI", "unit": "μm", "precision": 1 },
+    { "symbol": "IT_shaft", "label": "Shaft Tolerance Band (es − ei)", "formula": "es - ei", "unit": "μm", "precision": 1 },
+    { "symbol": "C_min", "label": "Min Clearance / Max Interference (EI − es)", "formula": "EI - es", "unit": "μm", "precision": 1 },
+    { "symbol": "C_max", "label": "Max Clearance / Min Interference (ES − ei)", "formula": "ES - ei", "unit": "μm", "precision": 1 },
+    { "symbol": "D_hole_max", "label": "Maximum Hole Diameter", "formula": "D + ES / 1000", "unit": "mm", "precision": 4 },
+    { "symbol": "d_shaft_max", "label": "Maximum Shaft Diameter", "formula": "D + es / 1000", "unit": "mm", "precision": 4 }
+  ]
+}

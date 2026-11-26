@@ -1,0 +1,44 @@
+{
+  "id": "iso-527-2",
+  "code": "ISO 527-1/2",
+  "title": "Plastics — Determination of Tensile Properties (Moulding & Extrusion)",
+  "edition": "2012",
+  "wave": 1,
+  "category": "Mechanical & Materials Testing",
+  "subcategory": "Tensile Testing",
+  "equivalentIds": ["astm-d638"],
+  "template": "dogbone_2d",
+  "presets": [
+    {
+      "name": "Type 1A (Injection Moulded)",
+      "values": { "l3": 170, "l2": 109.3, "l1": 80, "L0": 75, "b2": 20, "b1": 10, "h": 4, "r": 24, "F": 2400, "dL": 1.875 }
+    },
+    {
+      "name": "Type 1B (Machined Specimen)",
+      "values": { "l3": 150, "l2": 108, "l1": 60, "L0": 50, "b2": 20, "b1": 10, "h": 4, "r": 60, "F": 2200, "dL": 1.25 }
+    }
+  ],
+  "variables": [
+    { "symbol": "l3", "label": "Overall Length", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 170, "min": 50, "max": 300, "description": "Minimum overall length of the dumbbell specimen." },
+    { "symbol": "l2", "label": "Distance Between Broad Parallel Portions", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 109.3, "min": 30, "max": 220, "description": "Distance between the wide parallel-sided grip sections." },
+    { "symbol": "l1", "label": "Narrow Parallel Length", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 80, "min": 15, "max": 180, "description": "Length of the narrow parallel-sided portion." },
+    { "symbol": "L0", "label": "Gauge Length", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 75, "min": 10, "max": 150, "description": "Initial extensometer gauge length." },
+    { "symbol": "b2", "label": "Width at Ends", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 20, "min": 8, "max": 50, "description": "Width at grip ends." },
+    { "symbol": "b1", "label": "Width of Narrow Portion", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 10, "min": 2, "max": 25, "description": "Width of the narrow parallel-sided gauge section." },
+    { "symbol": "h", "label": "Preferred Thickness", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 4, "min": 1, "max": 14, "description": "Uniform thickness of the test specimen." },
+    { "symbol": "r", "label": "Shoulder Radius", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 24, "min": 10, "max": 120, "description": "Radius of transition shoulders." },
+    { "symbol": "F", "label": "Applied Tensile Force", "group": "load_test", "unitFamily": "force", "defaultUnit": "N", "defaultValue": 2400, "min": 0, "max": 100000, "description": "Measured axial tensile force." },
+    { "symbol": "dL", "label": "Gauge Extension (ΔL)", "group": "load_test", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 1.875, "min": 0.001, "max": 200, "description": "Increase in gauge length under tensile force." }
+  ],
+  "constraints": [
+    { "expression": "b1 < b2", "message": "Narrow width (b1) must be strictly less than grip width (b2)." },
+    { "expression": "L0 <= l1 and l1 < l2 and l2 < l3", "message": "Dimensions must satisfy L0 ≤ l1 < l2 < l3." },
+    { "expression": "h >= 1 and h <= 14", "message": "ISO 527-2 recommends specimen thickness (h) between 1.0 mm and 14.0 mm." }
+  ],
+  "calculations": [
+    { "symbol": "A0", "label": "Initial Cross-Sectional Area", "formula": "b1 * h", "unit": "mm²", "precision": 2 },
+    { "symbol": "sigma", "label": "Tensile Stress (σ)", "formula": "F / A0", "unit": "MPa", "precision": 2 },
+    { "symbol": "epsilon", "label": "Nominal Tensile Strain (ε)", "formula": "(dL / L0) * 100", "unit": "%", "precision": 3 },
+    { "symbol": "E_sec", "label": "Secant Tensile Modulus (E)", "formula": "sigma / (dL / L0)", "unit": "MPa", "precision": 0 }
+  ]
+}

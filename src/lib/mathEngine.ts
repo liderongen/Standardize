@@ -330,13 +330,69 @@ const UNIT_CONVERSION_MAP: Record<string, UnitPairSpec> = {
     imperialPrecisionDelta: 2,
   },
 
-  // Power
+  // Power & Flow
   kW: {
     siUnit: "kW",
     imperialUnit: "hp",
     toImperial: (v) => v / 0.7456998715822702,
     toSI: (v) => v * 0.7456998715822702,
     imperialPrecisionDelta: 2,
+  },
+  "kg/s": {
+    siUnit: "kg/s",
+    imperialUnit: "lb/s",
+    toImperial: (v) => v / KG_PER_LB,
+    toSI: (v) => v * KG_PER_LB,
+    imperialPrecisionDelta: 1,
+  },
+  "m³/h": {
+    siUnit: "m³/h",
+    imperialUnit: "CFM",
+    toImperial: (v) => v / 1.6990107955,
+    toSI: (v) => v * 1.6990107955,
+    imperialPrecisionDelta: 1,
+  },
+  "m²": {
+    siUnit: "m²",
+    imperialUnit: "ft²",
+    toImperial: (v) => v / 0.09290304,
+    toSI: (v) => v * 0.09290304,
+    imperialPrecisionDelta: 1,
+  },
+  "cm²": {
+    siUnit: "cm²",
+    imperialUnit: "in²",
+    toImperial: (v) => v / 6.4516,
+    toSI: (v) => v * 6.4516,
+    imperialPrecisionDelta: 2,
+  },
+  "cm³": {
+    siUnit: "cm³",
+    imperialUnit: "in³",
+    toImperial: (v) => v / 16.387064,
+    toSI: (v) => v * 16.387064,
+    imperialPrecisionDelta: 2,
+  },
+  "m/s²": {
+    siUnit: "m/s²",
+    imperialUnit: "ft/s²",
+    toImperial: (v) => v / 0.3048,
+    toSI: (v) => v * 0.3048,
+    imperialPrecisionDelta: 1,
+  },
+  "W/(m·K)": {
+    siUnit: "W/(m·K)",
+    imperialUnit: "BTU/(h·ft·°F)",
+    toImperial: (v) => v / 1.730734666,
+    toSI: (v) => v * 1.730734666,
+    imperialPrecisionDelta: 1,
+  },
+  "m²·K/W": {
+    siUnit: "m²·K/W",
+    imperialUnit: "ft²·°F·h/BTU",
+    toImperial: (v) => v * 5.678263341,
+    toSI: (v) => v / 5.678263341,
+    imperialPrecisionDelta: 1,
   },
 };
 
@@ -582,14 +638,20 @@ export function evaluateStandard(
       scope[calc.symbol] = numericVal;
 
       const converted = toDisplayValue(numericVal, calc.unit, unitSystem);
+      const absVal = Math.abs(converted);
+      const formattedValue =
+        absVal > 0 && (absVal >= 1e7 || absVal < 1e-4)
+          ? converted.toExponential(Math.max(2, Math.min(4, effectivePrecision)))
+          : converted.toLocaleString("en-US", {
+              minimumFractionDigits: effectivePrecision,
+              maximumFractionDigits: effectivePrecision,
+            });
+
       evaluatedCalculations.push({
         ...calc,
         rawValue: numericVal,
         displayValue: converted,
-        formattedValue: converted.toLocaleString("en-US", {
-          minimumFractionDigits: effectivePrecision,
-          maximumFractionDigits: effectivePrecision,
-        }),
+        formattedValue,
         displayUnit,
       });
     } catch (err) {

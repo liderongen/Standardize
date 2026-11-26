@@ -1,0 +1,35 @@
+{
+  "id": "iso-6507",
+  "code": "ISO 6507",
+  "title": "Metallic Materials — Vickers Hardness Test",
+  "edition": "2023",
+  "wave": 1,
+  "category": "Mechanical & Materials Testing",
+  "subcategory": "Hardness Testing",
+  "equivalentIds": ["astm-e384"],
+  "template": "hardness_indenter_2d",
+  "presets": [
+    {
+      "name": "HV 10 (98.07 N Macro-Vickers)",
+      "values": { "F": 98.07, "d1": 0.278, "d2": 0.28 }
+    },
+    {
+      "name": "HV 30 (294.2 N Macro-Vickers)",
+      "values": { "F": 294.2, "d1": 0.482, "d2": 0.485 }
+    }
+  ],
+  "variables": [
+    { "symbol": "F", "label": "Test Force", "group": "load_test", "unitFamily": "force", "defaultUnit": "N", "defaultValue": 98.07, "min": 0.098, "max": 980.7, "description": "Standard ISO 6507 test force in Newtons." },
+    { "symbol": "d1", "label": "Diagonal Length d1", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 0.278, "min": 0.005, "max": 5, "description": "First measured diagonal of the square pyramid impression." },
+    { "symbol": "d2", "label": "Diagonal Length d2", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 0.28, "min": 0.005, "max": 5, "description": "Second measured diagonal of the square pyramid impression." }
+  ],
+  "constraints": [
+    { "expression": "d1 > 0 and d2 > 0 and F > 0", "message": "Test force (F) and diagonal lengths (d1, d2) must be positive." },
+    { "expression": "abs(d1 - d2) / ((d1 + d2) / 2) <= 0.05", "message": "ISO 6507 requires indentation diagonals d1 and d2 to agree within 5% on flat surfaces." }
+  ],
+  "calculations": [
+    { "symbol": "d_avg", "label": "Arithmetic Mean Diagonal (d)", "formula": "(d1 + d2) / 2", "unit": "mm", "precision": 4 },
+    { "symbol": "HV", "label": "Vickers Hardness (HV)", "formula": "(0.189093 * F) / (d_avg^2)", "unit": "HV", "precision": 1 },
+    { "symbol": "F_kgf", "label": "Equivalent Test Force (kgf)", "formula": "F / 9.80665", "unit": "kgf", "precision": 2 }
+  ]
+}

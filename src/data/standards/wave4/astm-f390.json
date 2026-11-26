@@ -1,0 +1,36 @@
+{
+  "id": "astm-f390",
+  "code": "ASTM F390",
+  "title": "Standard Test Method for Sheet Resistance of Thin Metallic Films with a Collinear Four-Probe Array",
+  "edition": "2011",
+  "wave": 4,
+  "category": "Fluids, Acoustics & Electrical",
+  "subcategory": "4-Point Probe Resistivity",
+  "equivalentIds": [],
+  "template": "acoustic_probe_2d",
+  "presets": [
+    {
+      "name": "ITO Conductive Thin Film (s = 1.0 mm, t = 0.0002 mm)",
+      "values": { "V": 4.2, "I": 1.0, "s": 1.0, "t": 0.0002 }
+    },
+    {
+      "name": "Doped Silicon Wafer (s = 1.59 mm, t = 0.50 mm)",
+      "values": { "V": 18.5, "I": 5.0, "s": 1.59, "t": 0.5 }
+    }
+  ],
+  "variables": [
+    { "symbol": "V", "label": "Inner Probe Voltage (V)", "group": "load_test", "unitFamily": "voltage", "defaultUnit": "mV", "defaultValue": 4.2, "min": 0.001, "max": 10000, "description": "DC potential difference measured across inner probes (2 & 3)." },
+    { "symbol": "I", "label": "Outer Probe Current (I)", "group": "load_test", "unitFamily": "current", "defaultUnit": "mA", "defaultValue": 1.0, "min": 0.001, "max": 1000, "description": "Constant DC current injected through outer probes (1 & 4)." },
+    { "symbol": "s", "label": "Collinear Probe Spacing (s)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 1.0, "min": 0.2, "max": 10, "description": "Uniform center-to-center spacing between adjacent probe tips." },
+    { "symbol": "t", "label": "Film / Wafer Thickness (t)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 0.0002, "min": 0.00001, "max": 5, "description": "Uniform thickness of the conductive film or wafer." }
+  ],
+  "constraints": [
+    { "expression": "t <= 0.4 * s", "message": "Thin-sheet approximation Rs = (π / ln 2)·(V / I) requires thickness t ≤ 0.4 × probe spacing s." },
+    { "expression": "V > 0 and I > 0 and s > 0 and t > 0", "message": "Voltage (V), current (I), spacing (s), and thickness (t) must be positive." }
+  ],
+  "calculations": [
+    { "symbol": "R_sheet", "label": "Sheet Resistance (Rs = 4.532·V / I)", "formula": "(pi / log(2)) * (V / I)", "unit": "Ω/sq", "precision": 3 },
+    { "symbol": "rho_bulk", "label": "Bulk Resistivity (ρ = Rs · t)", "formula": "R_sheet * (t / 10)", "unit": "Ω·cm", "precision": 6 },
+    { "symbol": "sigma_cond", "label": "Electrical Conductivity (σ = 1 / ρ)", "formula": "1 / rho_bulk", "unit": "S/cm", "precision": 1 }
+  ]
+}

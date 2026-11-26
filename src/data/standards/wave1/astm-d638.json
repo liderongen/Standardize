@@ -1,0 +1,45 @@
+{
+  "id": "astm-d638",
+  "code": "ASTM D638",
+  "title": "Standard Test Method for Tensile Properties of Plastics",
+  "edition": "2022",
+  "wave": 1,
+  "category": "Mechanical & Materials Testing",
+  "subcategory": "Tensile Testing",
+  "equivalentIds": ["iso-527-2"],
+  "template": "dogbone_2d",
+  "presets": [
+    {
+      "name": "Type I (Rigid & Semi-Rigid Plastics)",
+      "values": { "LO": 165, "L": 57, "G": 50, "D": 115, "WO": 19, "W": 13, "T": 3.2, "R": 76, "F": 2400, "dL": 1.25 }
+    },
+    {
+      "name": "Type IV (Direct Comparison / Non-Rigid)",
+      "values": { "LO": 115, "L": 33, "G": 25, "D": 65, "WO": 19, "W": 6, "T": 3.2, "R": 14, "F": 1100, "dL": 0.75 }
+    }
+  ],
+  "variables": [
+    { "symbol": "LO", "label": "Overall Length", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 165, "min": 60, "max": 300, "description": "Minimum overall specimen length." },
+    { "symbol": "L", "label": "Length of Narrow Section", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 57, "min": 15, "max": 150, "description": "Parallel-sided narrow section length." },
+    { "symbol": "G", "label": "Gauge Length", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 50, "min": 10, "max": 100, "description": "Initial extensometer gauge length." },
+    { "symbol": "D", "label": "Distance Between Grips", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 115, "min": 25, "max": 220, "description": "Initial grip separation distance." },
+    { "symbol": "WO", "label": "Overall Width", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 19, "min": 8, "max": 50, "description": "Width of grip ends." },
+    { "symbol": "W", "label": "Width of Narrow Section", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 13, "min": 3, "max": 25, "description": "Width of the narrow gauge section." },
+    { "symbol": "T", "label": "Specimen Thickness", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 3.2, "min": 0.5, "max": 14, "description": "Uniform thickness of the test coupon." },
+    { "symbol": "R", "label": "Fillet Radius", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 76, "min": 6, "max": 150, "description": "Transition fillet radius between grip and narrow section." },
+    { "symbol": "F", "label": "Applied Tensile Load", "group": "load_test", "unitFamily": "force", "defaultUnit": "N", "defaultValue": 2400, "min": 0, "max": 100000, "description": "Measured tensile load at yield or break." },
+    { "symbol": "dL", "label": "Gauge Elongation", "group": "load_test", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 1.25, "min": 0.001, "max": 200, "description": "Measured extension over gauge length G." }
+  ],
+  "constraints": [
+    { "expression": "W < WO", "message": "Narrow width (W) must be less than overall grip width (WO)." },
+    { "expression": "G <= L", "message": "Gauge length (G) must not exceed the narrow parallel section length (L)." },
+    { "expression": "L < D and D < LO", "message": "Narrow length (L) must be less than grip distance (D), and D must be less than overall length (LO)." },
+    { "expression": "T > 0 and T <= 14", "message": "ASTM D638 applies to specimen thickness (T) up to 14 mm." }
+  ],
+  "calculations": [
+    { "symbol": "A0", "label": "Original Cross-Sectional Area", "formula": "W * T", "unit": "mm²", "precision": 2 },
+    { "symbol": "sigma", "label": "Tensile Stress (σ)", "formula": "F / A0", "unit": "MPa", "precision": 2 },
+    { "symbol": "epsilon", "label": "Nominal Tensile Strain (ε)", "formula": "(dL / G) * 100", "unit": "%", "precision": 3 },
+    { "symbol": "E_sec", "label": "Secant Tensile Modulus (E)", "formula": "sigma / (dL / G)", "unit": "MPa", "precision": 0 }
+  ]
+}

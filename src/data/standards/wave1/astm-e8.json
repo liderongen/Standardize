@@ -1,0 +1,43 @@
+{
+  "id": "astm-e8",
+  "code": "ASTM E8",
+  "title": "Standard Test Methods for Tension Testing of Metallic Materials",
+  "edition": "2024",
+  "wave": 1,
+  "category": "Mechanical & Materials Testing",
+  "subcategory": "Metallic Tensile",
+  "equivalentIds": ["iso-6892-1"],
+  "template": "dogbone_2d",
+  "presets": [
+    {
+      "name": "Standard 12.5mm Sheet-Type",
+      "values": { "LO": 200, "L": 57, "G": 50, "WO": 20, "W": 12.5, "T": 6, "R": 12.5, "F": 31500, "dL": 0.1 }
+    },
+    {
+      "name": "Subsize 6mm Sheet-Type",
+      "values": { "LO": 100, "L": 32, "G": 25, "WO": 10, "W": 6, "T": 4, "R": 6, "F": 10800, "dL": 0.055 }
+    }
+  ],
+  "variables": [
+    { "symbol": "LO", "label": "Overall Length", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 200, "min": 80, "max": 450, "description": "Total length of metallic tension specimen." },
+    { "symbol": "L", "label": "Reduced Parallel Section", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 57, "min": 20, "max": 250, "description": "Length of reduced parallel section." },
+    { "symbol": "G", "label": "Gauge Length", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 50, "min": 12, "max": 200, "description": "Initial extensometer gauge length." },
+    { "symbol": "WO", "label": "Grip Section Width", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 20, "min": 8, "max": 60, "description": "Width of grip ends." },
+    { "symbol": "W", "label": "Reduced Section Width", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 12.5, "min": 4, "max": 40, "description": "Width of reduced parallel gauge section." },
+    { "symbol": "T", "label": "Specimen Thickness", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 6, "min": 0.2, "max": 25, "description": "Thickness of sheet or plate coupon." },
+    { "symbol": "R", "label": "Fillet Radius", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 12.5, "min": 4, "max": 50, "description": "Minimum radius of fillet transition." },
+    { "symbol": "F", "label": "Tensile Load", "group": "load_test", "unitFamily": "force", "defaultUnit": "N", "defaultValue": 31500, "min": 0, "max": 500000, "description": "Applied axial load." },
+    { "symbol": "dL", "label": "Gauge Elongation", "group": "load_test", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 0.1, "min": 0.001, "max": 100, "description": "Measured elongation over gauge length G." }
+  ],
+  "constraints": [
+    { "expression": "W < WO", "message": "Reduced section width (W) must be strictly less than grip width (WO)." },
+    { "expression": "G < L and L < LO", "message": "Gauge length (G) must be shorter than reduced length (L), and L shorter than LO." },
+    { "expression": "R >= 6", "message": "ASTM E8 recommends fillet radius (R) of at least 6 mm for subsize and 12.5 mm for standard sheet specimens." }
+  ],
+  "calculations": [
+    { "symbol": "A0", "label": "Original Cross-Sectional Area", "formula": "W * T", "unit": "mm²", "precision": 2 },
+    { "symbol": "sigma", "label": "Engineering Tensile Stress", "formula": "F / A0", "unit": "MPa", "precision": 1 },
+    { "symbol": "epsilon", "label": "Engineering Strain", "formula": "(dL / G) * 100", "unit": "%", "precision": 3 },
+    { "symbol": "E_mod", "label": "Apparent Young's Modulus (E)", "formula": "(sigma / (dL / G)) / 1000", "unit": "GPa", "precision": 1 }
+  ]
+}

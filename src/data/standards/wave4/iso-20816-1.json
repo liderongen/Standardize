@@ -1,0 +1,38 @@
+{
+  "id": "iso-20816-1",
+  "code": "ISO 20816-1",
+  "title": "Mechanical Vibration — Measurement and Evaluation of Machine Vibration (Broadband RMS Severity)",
+  "edition": "2016",
+  "wave": 4,
+  "category": "Fluids, Acoustics & Electrical",
+  "subcategory": "Mechanical Vibration",
+  "equivalentIds": [],
+  "template": "rolling_bearing_2d",
+  "presets": [
+    {
+      "name": "Group 2 Medium Electric Motor (1500 rpm, Zone B)",
+      "values": { "v_rms": 2.4, "f": 25, "n": 1500, "v_lim": 4.5, "P_kW": 45 }
+    },
+    {
+      "name": "Group 1 Large Turbo-Machine (3000 rpm, Zone C Alert)",
+      "values": { "v_rms": 5.8, "f": 50, "n": 3000, "v_lim": 7.1, "P_kW": 450 }
+    }
+  ],
+  "variables": [
+    { "symbol": "v_rms", "label": "Broadband RMS Velocity (v_rms)", "group": "load_test", "unitFamily": "velocity", "defaultUnit": "mm/s", "defaultValue": 2.4, "min": 0.05, "max": 50, "description": "Measured broadband (10–1000 Hz) RMS vibration velocity on bearing housing." },
+    { "symbol": "f", "label": "Dominant Frequency (f)", "group": "geometry", "unitFamily": "frequency", "defaultUnit": "Hz", "defaultValue": 25, "min": 2, "max": 1000, "description": "Primary harmonic vibration frequency (e.g., 1× shaft synchronous)." },
+    { "symbol": "n", "label": "Shaft Speed (n)", "group": "geometry", "unitFamily": "frequency", "defaultUnit": "rpm", "defaultValue": 1500, "min": 120, "max": 30000, "description": "Operating rotational speed of the machine." },
+    { "symbol": "v_lim", "label": "Zone B/C Alarm Limit (v_lim)", "group": "load_test", "unitFamily": "velocity", "defaultUnit": "mm/s", "defaultValue": 4.5, "min": 0.5, "max": 25, "description": "ISO 20816 Zone B/C boundary limit for unrestricted long-term operation." },
+    { "symbol": "P_kW", "label": "Rated Machine Power", "group": "load_test", "unitFamily": "power", "defaultUnit": "kW", "defaultValue": 45, "min": 1, "max": 50000, "description": "Rated shaft power used for ISO 20816 machine group classification." }
+  ],
+  "constraints": [
+    { "expression": "v_rms <= v_lim", "message": "Measured broadband RMS velocity exceeds the Zone B/C boundary limit — inspect alignment, unbalance, or bearings." },
+    { "expression": "f > 0 and n > 0", "message": "Dominant frequency (f) and shaft speed (n) must be positive." }
+  ],
+  "calculations": [
+    { "symbol": "v_pk", "label": "Equivalent Sinusoidal Peak Velocity", "formula": "v_rms * sqrt(2)", "unit": "mm/s", "precision": 2 },
+    { "symbol": "s_pp", "label": "Peak-to-Peak Displacement at f", "formula": "(2 * v_pk * 1000) / (2 * pi * f)", "unit": "μm", "precision": 1 },
+    { "symbol": "a_rms", "label": "Equivalent RMS Acceleration at f", "formula": "(v_rms / 1000) * (2 * pi * f)", "unit": "m/s²", "precision": 2 },
+    { "symbol": "util_pct", "label": "Zone B/C Limit Utilization", "formula": "(v_rms / v_lim) * 100", "unit": "%", "precision": 1 }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "iso-1183",
+  "code": "ISO 1183",
+  "title": "Plastics — Methods for Determining the Density of Non-Cellular Plastics (Immersion)",
+  "edition": "2019",
+  "wave": 1,
+  "category": "Mechanical & Materials Testing",
+  "subcategory": "Density & Specific Gravity",
+  "equivalentIds": ["astm-d792"],
+  "template": "density_immersion_2d",
+  "presets": [
+    {
+      "name": "ABS Specimen in Water (23 °C)",
+      "values": { "a": 10.5, "w": 0.35, "b": 0.85, "rhoL": 0.9975 }
+    },
+    {
+      "name": "Nylon 6,6 Specimen in Water",
+      "values": { "a": 11.4, "w": 0.35, "b": 1.75, "rhoL": 0.9975 }
+    }
+  ],
+  "variables": [
+    { "symbol": "a", "label": "Mass of Specimen in Air (mS,A)", "group": "geometry", "unitFamily": "mass", "defaultUnit": "g", "defaultValue": 10.5, "min": 0.1, "max": 500, "description": "Apparent mass of specimen weighed in air." },
+    { "symbol": "w", "label": "Immersed Wire Tare Mass", "group": "geometry", "unitFamily": "mass", "defaultUnit": "g", "defaultValue": 0.35, "min": 0, "max": 50, "description": "Apparent mass of suspension wire immersed to test depth." },
+    { "symbol": "b", "label": "Total Immersed Apparent Mass", "group": "load_test", "unitFamily": "mass", "defaultUnit": "g", "defaultValue": 0.85, "min": -50, "max": 500, "description": "Apparent mass of specimen plus wire immersed in liquid." },
+    { "symbol": "rhoL", "label": "Immersion Liquid Density (ρIL)", "group": "load_test", "unitFamily": "density", "defaultUnit": "g/cm³", "defaultValue": 0.9975, "min": 0.5, "max": 2.0, "description": "Density of immersion liquid at 23 °C." }
+  ],
+  "constraints": [
+    { "expression": "(a - (b - w)) > 0", "message": "Net buoyancy mass loss (a − (b − w)) must be strictly positive." },
+    { "expression": "a > 0 and rhoL > 0", "message": "Mass in air (a) and liquid density (rhoL) must be positive." }
+  ],
+  "calculations": [
+    { "symbol": "m_IL", "label": "Net Immersed Specimen Mass", "formula": "b - w", "unit": "g", "precision": 3 },
+    { "symbol": "rho_S", "label": "Specimen Density (ρS)", "formula": "(a * rhoL) / (a - m_IL)", "unit": "g/cm³", "precision": 4 },
+    { "symbol": "V_S", "label": "Specimen Volume", "formula": "(a - m_IL) / rhoL", "unit": "cm³", "precision": 3 }
+  ]
+}

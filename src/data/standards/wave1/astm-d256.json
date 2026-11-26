@@ -1,0 +1,36 @@
+{
+  "id": "astm-d256",
+  "code": "ASTM D256",
+  "title": "Standard Test Methods for Determining the Izod Pendulum Impact Resistance of Plastics",
+  "edition": "2023",
+  "wave": 1,
+  "category": "Mechanical & Materials Testing",
+  "subcategory": "Impact Testing",
+  "equivalentIds": ["iso-180"],
+  "template": "impact_notched_2d",
+  "presets": [
+    {
+      "name": "Standard 3.2mm Notched Izod Bar",
+      "values": { "h": 12.7, "b": 3.2, "bN": 10.16, "Ec": 0.45 }
+    },
+    {
+      "name": "Thick 6.4mm Notched Izod Bar",
+      "values": { "h": 12.7, "b": 6.4, "bN": 10.16, "Ec": 0.92 }
+    }
+  ],
+  "variables": [
+    { "symbol": "h", "label": "Specimen Depth (Width)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 12.7, "min": 6, "max": 20, "description": "Total depth of specimen across the notch direction (nominal 12.7 mm)." },
+    { "symbol": "b", "label": "Specimen Thickness", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 3.2, "min": 1.5, "max": 12.7, "description": "Thickness of specimen parallel to the notch root." },
+    { "symbol": "bN", "label": "Remaining Depth Under Notch", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 10.16, "min": 4, "max": 15, "description": "Remaining ligament depth behind the V-notch (nominal 10.16 mm)." },
+    { "symbol": "Ec", "label": "Corrected Absorbed Energy", "group": "load_test", "unitFamily": "energy", "defaultUnit": "J", "defaultValue": 0.45, "min": 0.001, "max": 50, "description": "Pendulum energy absorbed in breaking the specimen." }
+  ],
+  "constraints": [
+    { "expression": "bN < h", "message": "Remaining depth under notch (bN) must be strictly less than total specimen depth (h)." },
+    { "expression": "b > 0 and bN > 0", "message": "Specimen thickness (b) and remaining depth (bN) must be positive." }
+  ],
+  "calculations": [
+    { "symbol": "a_notch", "label": "Notch Depth (h − bN)", "formula": "h - bN", "unit": "mm", "precision": 2 },
+    { "symbol": "I_width", "label": "Izod Impact Resistance per Unit Width", "formula": "(Ec / b) * 1000", "unit": "J/m", "precision": 1 },
+    { "symbol": "a_iN", "label": "Notched Impact Strength per Unit Area", "formula": "(Ec / (b * bN)) * 1000", "unit": "kJ/m²", "precision": 2 }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "iso-898-1",
+  "code": "ISO 898-1",
+  "title": "Mechanical Properties of Fasteners Made of Carbon Steel and Alloy Steel — Bolts, Screws & Studs",
+  "edition": "2013",
+  "wave": 2,
+  "category": "Machine Design & Tolerances",
+  "subcategory": "Fasteners & Threads",
+  "equivalentIds": [],
+  "template": "fastener_thread_2d",
+  "presets": [
+    {
+      "name": "Property Class 8.8 (M10 × 1.5)",
+      "values": { "d": 10, "P": 1.5, "Sp": 580, "Rm": 800 }
+    },
+    {
+      "name": "Property Class 10.9 (M10 × 1.5)",
+      "values": { "d": 10, "P": 1.5, "Sp": 830, "Rm": 1040 }
+    },
+    {
+      "name": "Property Class 12.9 (M10 × 1.5)",
+      "values": { "d": 10, "P": 1.5, "Sp": 970, "Rm": 1220 }
+    }
+  ],
+  "variables": [
+    { "symbol": "d", "label": "Nominal Thread Diameter", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 10, "min": 3, "max": 39, "description": "Nominal major diameter of ISO metric bolt." },
+    { "symbol": "P", "label": "Thread Pitch", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 1.5, "min": 0.5, "max": 4, "description": "Axial distance between adjacent thread crests." },
+    { "symbol": "Sp", "label": "Proof Load Stress (Sp)", "group": "load_test", "unitFamily": "stress", "defaultUnit": "MPa", "defaultValue": 580, "min": 180, "max": 1200, "description": "ISO 898-1 minimum stress under proof load." },
+    { "symbol": "Rm", "label": "Minimum Tensile Strength (Rm)", "group": "load_test", "unitFamily": "stress", "defaultUnit": "MPa", "defaultValue": 800, "min": 300, "max": 1500, "description": "ISO 898-1 minimum ultimate tensile strength." }
+  ],
+  "constraints": [
+    { "expression": "P < d / 2", "message": "Thread pitch (P) must be less than half of nominal bolt diameter (d)." },
+    { "expression": "Sp < Rm", "message": "Proof load stress (Sp) must be less than minimum tensile strength (Rm)." }
+  ],
+  "calculations": [
+    { "symbol": "As", "label": "Tensile Stress Area (As)", "formula": "(pi / 4) * (d - 0.9382 * P)^2", "unit": "mm²", "precision": 2 },
+    { "symbol": "Fp", "label": "Minimum Proof Load (Fp)", "formula": "(As * Sp) / 1000", "unit": "kN", "precision": 2 },
+    { "symbol": "Fm", "label": "Minimum Ultimate Tensile Load (Fm)", "formula": "(As * Rm) / 1000", "unit": "kN", "precision": 2 }
+  ]
+}

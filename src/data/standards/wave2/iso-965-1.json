@@ -1,0 +1,38 @@
+{
+  "id": "iso-965-1",
+  "code": "ISO 965-1",
+  "title": "ISO General Purpose Metric Screw Threads — Basic Profile & Thread Geometry",
+  "edition": "2013",
+  "wave": 2,
+  "category": "Machine Design & Tolerances",
+  "subcategory": "Fasteners & Threads",
+  "equivalentIds": [],
+  "template": "fastener_thread_2d",
+  "presets": [
+    {
+      "name": "M8 × 1.25 Coarse",
+      "values": { "d": 8, "P": 1.25 }
+    },
+    {
+      "name": "M10 × 1.50 Coarse",
+      "values": { "d": 10, "P": 1.5 }
+    },
+    {
+      "name": "M12 × 1.75 Coarse",
+      "values": { "d": 12, "P": 1.75 }
+    }
+  ],
+  "variables": [
+    { "symbol": "d", "label": "Basic Major Diameter (d)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 10, "min": 1.6, "max": 64, "description": "Nominal major diameter of the ISO metric screw thread." },
+    { "symbol": "P", "label": "Thread Pitch (P)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 1.5, "min": 0.35, "max": 6, "description": "Axial thread pitch distance." }
+  ],
+  "constraints": [
+    { "expression": "d > 1.5 * P", "message": "Major diameter (d) must exceed 1.5 × pitch (P) for a valid ISO 60° thread." }
+  ],
+  "calculations": [
+    { "symbol": "H", "label": "Fundamental Triangle Height (H)", "formula": "(sqrt(3) / 2) * P", "unit": "mm", "precision": 3 },
+    { "symbol": "d2", "label": "Basic Pitch Diameter (d2)", "formula": "d - 0.649519 * P", "unit": "mm", "precision": 3 },
+    { "symbol": "d3", "label": "External Minor Diameter (d3)", "formula": "d - 1.226869 * P", "unit": "mm", "precision": 3 },
+    { "symbol": "As", "label": "Nominal Tensile Stress Area (As)", "formula": "(pi / 4) * ((d2 + d3) / 2)^2", "unit": "mm²", "precision": 2 }
+  ]
+}

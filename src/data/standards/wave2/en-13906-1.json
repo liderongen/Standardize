@@ -1,0 +1,40 @@
+{
+  "id": "en-13906-1",
+  "code": "EN 13906-1 / DIN 2089",
+  "title": "Cylindrical Helical Compression Springs Made from Round Wire — Calculation and Design",
+  "edition": "2013",
+  "wave": 2,
+  "category": "Machine Design & Tolerances",
+  "subcategory": "Mechanical Springs",
+  "equivalentIds": [],
+  "template": "helical_spring_2d",
+  "presets": [
+    {
+      "name": "Standard Steel Spring (d=3 mm, D=24 mm, n=8)",
+      "values": { "d": 3, "D": 24, "n": 8, "L0": 65, "G": 81500, "F": 240 }
+    },
+    {
+      "name": "Heavy Valve Spring (d=4.5 mm, D=30 mm, n=6)",
+      "values": { "d": 4.5, "D": 30, "n": 6, "L0": 58, "G": 81500, "F": 620 }
+    }
+  ],
+  "variables": [
+    { "symbol": "d", "label": "Wire Diameter (d)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 3, "min": 0.4, "max": 25, "description": "Diameter of round spring steel wire." },
+    { "symbol": "D", "label": "Mean Coil Diameter (D)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 24, "min": 3, "max": 250, "description": "Mean diameter of the spring helix." },
+    { "symbol": "n", "label": "Active Coils (n)", "group": "geometry", "unitFamily": "dimensionless", "defaultUnit": "", "defaultValue": 8, "min": 2, "max": 40, "description": "Number of active spring coils contributing to deflection." },
+    { "symbol": "L0", "label": "Free Unloaded Length (L0)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 65, "min": 10, "max": 500, "description": "Unloaded free length of the compression spring." },
+    { "symbol": "G", "label": "Shear Modulus (G)", "group": "load_test", "unitFamily": "stress", "defaultUnit": "MPa", "defaultValue": 81500, "min": 20000, "max": 100000, "description": "Shear modulus of spring wire (81,500 MPa for carbon spring steel)." },
+    { "symbol": "F", "label": "Axial Compression Load (F)", "group": "load_test", "unitFamily": "force", "defaultUnit": "N", "defaultValue": 240, "min": 0, "max": 50000, "description": "Applied axial compressive force." }
+  ],
+  "constraints": [
+    { "expression": "D / d >= 4 and D / d <= 20", "message": "EN 13906-1 recommends spring index w = D/d between 4 and 20 for manufacturability and fatigue life." },
+    { "expression": "L0 > (n + 2) * d", "message": "Free length (L0) must exceed approximate solid height ((n + 2) × d)." }
+  ],
+  "calculations": [
+    { "symbol": "w_idx", "label": "Spring Index (w = D / d)", "formula": "D / d", "unit": "", "precision": 2 },
+    { "symbol": "R_rate", "label": "Spring Rate (R)", "formula": "(G * d^4) / (8 * D^3 * n)", "unit": "N/mm", "precision": 2 },
+    { "symbol": "s_def", "label": "Axial Deflection (s)", "formula": "F / R_rate", "unit": "mm", "precision": 2 },
+    { "symbol": "Kw", "label": "Wahl Curvature Factor (Kw)", "formula": "(4 * w_idx - 1) / (4 * w_idx - 4) + 0.615 / w_idx", "unit": "", "precision": 3 },
+    { "symbol": "tau_k", "label": "Corrected Torsional Shear Stress (τk)", "formula": "Kw * (8 * F * D) / (pi * d^3)", "unit": "MPa", "precision": 1 }
+  ]
+}

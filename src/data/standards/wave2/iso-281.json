@@ -1,0 +1,38 @@
+{
+  "id": "iso-281",
+  "code": "ISO 281",
+  "title": "Rolling Bearings — Dynamic Load Ratings and Rating Life (L10 / L10h)",
+  "edition": "2007",
+  "wave": 2,
+  "category": "Machine Design & Tolerances",
+  "subcategory": "Rolling Bearings",
+  "equivalentIds": [],
+  "template": "rolling_bearing_2d",
+  "presets": [
+    {
+      "name": "Deep-Groove Ball Bearing (p = 3)",
+      "values": { "C": 35.1, "P": 6.5, "Fr": 6.0, "Fa": 1.2, "n": 1500, "p": 3 }
+    },
+    {
+      "name": "Cylindrical/Tapered Roller Bearing (p = 10/3)",
+      "values": { "C": 125, "P": 22.0, "Fr": 20.0, "Fa": 3.5, "n": 1200, "p": 3.333 }
+    }
+  ],
+  "variables": [
+    { "symbol": "C", "label": "Basic Dynamic Load Rating (C)", "group": "geometry", "unitFamily": "force", "defaultUnit": "kN", "defaultValue": 35.1, "min": 0.5, "max": 5000, "description": "Catalog basic dynamic radial load rating of the bearing." },
+    { "symbol": "p", "label": "Life Exponent (p)", "group": "geometry", "unitFamily": "dimensionless", "defaultUnit": "", "defaultValue": 3, "min": 3, "max": 3.34, "description": "Life equation exponent: 3 for ball bearings, 10/3 (3.333) for roller bearings." },
+    { "symbol": "P", "label": "Equivalent Dynamic Load (P)", "group": "load_test", "unitFamily": "force", "defaultUnit": "kN", "defaultValue": 6.5, "min": 0.05, "max": 2500, "description": "Dynamic equivalent radial bearing load (X·Fr + Y·Fa)." },
+    { "symbol": "Fr", "label": "Applied Radial Load (Fr)", "group": "load_test", "unitFamily": "force", "defaultUnit": "kN", "defaultValue": 6.0, "min": 0.01, "max": 2500, "description": "Actual radial force acting on the bearing." },
+    { "symbol": "Fa", "label": "Applied Axial Load (Fa)", "group": "load_test", "unitFamily": "force", "defaultUnit": "kN", "defaultValue": 1.2, "min": 0, "max": 1000, "description": "Actual axial thrust force acting on the bearing." },
+    { "symbol": "n", "label": "Rotational Speed (n)", "group": "load_test", "unitFamily": "frequency", "defaultUnit": "rpm", "defaultValue": 1500, "min": 1, "max": 50000, "description": "Constant operating shaft speed in revolutions per minute." }
+  ],
+  "constraints": [
+    { "expression": "C > 0 and P > 0 and n > 0", "message": "Dynamic load rating (C), equivalent load (P), and speed (n) must be positive." },
+    { "expression": "P <= 0.5 * C", "message": "ISO 281 basic rating life is most accurate when equivalent load P does not exceed 0.5 × C." }
+  ],
+  "calculations": [
+    { "symbol": "L10", "label": "Basic Rating Life (L10)", "formula": "(C / P)^p", "unit": "10⁶ rev", "precision": 1 },
+    { "symbol": "L10h", "label": "Basic Rating Life in Hours (L10h)", "formula": "(1000000 / (60 * n)) * L10", "unit": "h", "precision": 0 },
+    { "symbol": "Fa_Fr", "label": "Axial-to-Radial Load Ratio (Fa/Fr)", "formula": "Fa / Fr", "unit": "", "precision": 3 }
+  ]
+}

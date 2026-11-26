@@ -1,0 +1,35 @@
+{
+  "id": "astm-c177",
+  "code": "ASTM C177",
+  "title": "Standard Test Method for Steady-State Heat Flux Measurements and Thermal Transmission (Guarded Hot Plate)",
+  "edition": "2019",
+  "wave": 3,
+  "category": "Polymers, Composites & Thermal",
+  "subcategory": "Thermal Conductivity",
+  "equivalentIds": ["iso-8302"],
+  "template": "mfr_extruder_2d",
+  "presets": [
+    {
+      "name": "Rigid PIR Foam Insulation (50 mm)",
+      "values": { "Q": 1.65, "d": 50, "A": 0.16, "dT": 22 }
+    },
+    {
+      "name": "Mineral Wool Board (40 mm)",
+      "values": { "Q": 2.95, "d": 40, "A": 0.16, "dT": 20 }
+    }
+  ],
+  "variables": [
+    { "symbol": "Q", "label": "Metered Heat Flow Rate (Q)", "group": "load_test", "unitFamily": "power", "defaultUnit": "W", "defaultValue": 1.65, "min": 0.05, "max": 500, "description": "Steady-state electrical power input to the main metering hot plate." },
+    { "symbol": "d", "label": "Specimen Thickness (L)", "group": "geometry", "unitFamily": "length", "defaultUnit": "mm", "defaultValue": 50, "min": 2, "max": 200, "description": "Mean thickness of the insulation slab." },
+    { "symbol": "A", "label": "Metering Area (A)", "group": "geometry", "unitFamily": "dimensionless", "defaultUnit": "m²", "defaultValue": 0.16, "min": 0.01, "max": 2.0, "description": "Effective heat-transfer metering area of the hot plate." },
+    { "symbol": "dT", "label": "Temperature Difference (ΔT)", "group": "load_test", "unitFamily": "temperature", "defaultUnit": "K", "defaultValue": 22, "min": 1, "max": 200, "description": "Steady-state temperature difference between hot and cold surfaces." }
+  ],
+  "constraints": [
+    { "expression": "Q > 0 and d > 0 and A > 0 and dT > 0", "message": "Heat flow (Q), thickness (d), metering area (A), and ΔT must all be strictly positive." }
+  ],
+  "calculations": [
+    { "symbol": "q_flux", "label": "Steady-State Heat Flux (q)", "formula": "Q / A", "unit": "W/m²", "precision": 2 },
+    { "symbol": "lambda", "label": "Apparent Thermal Conductivity (λ)", "formula": "(Q * (d / 1000)) / (A * dT)", "unit": "W/(m·K)", "precision": 4 },
+    { "symbol": "R_th", "label": "Thermal Resistance (R-Value SI)", "formula": "(d / 1000) / lambda", "unit": "m²·K/W", "precision": 3 }
+  ]
+}
